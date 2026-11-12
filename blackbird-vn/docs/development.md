@@ -256,6 +256,7 @@ renpy.exe blackbird-vn compile  # 编译
 | `tools/build_ui_assets.py` | PIL 画界面硬件：桌环、席位点、规则线、图钉、回形针、装订孔、角章（头像原在这里另切一刀，第十一轮起跟着立绘那次走——分两个脚本切，改取景没人对齐，错还都出在图上看不出来） |
 | `tools/build_fonts.py` | 从 `fonts_src/` 的全量 Noto Sans CJK 裁出本作字表，写回 `game/fonts/`（16MB → 0.5MB）；顺带把 OFL 授权文本从源字体 name 表里取出来并排放好 |
 | `tools/build_audio.py` | 合成全部声音素材到 `game/audio/`：六条无缝循环环境音（频谱法）+ 七床音乐床 + 四记音效，纯程序生成，不用一条录音。每条产物出厂前自查两件事：质心（防止低通退化成白噪声，那就是玩家听到的"沙沙"）和 RMS 电平（离目标 ±3／-6dB 之外直接 `SystemExit`） |
+| `tools/build_voice.py` | 用 edge-tts 的公开神经音色把对质整桌 41 句发言各合成一条 mp3 落在 `game/voice/`，并写出 `game/15_voice.rpy` 的"台词原文 → 文件"映射——改台词不重跑，那一句就静悄悄没有声音；人声不标记破绽（标了等于剧透） |
 | `tools/build_icon.py` | 用静默章拼出 `game/icon.ico` 和 `game/icon.png`；窗口图标用 png（pygame 读不了 ico 里 256 那条 PNG 压缩项），ico 留给 Windows 可执行文件 |
 | `tools/check_fonts.py` | 缺字闸门：`game/*.rpy` 里每个字都必须在对应字体 cmap 里，缺了就渲染成空白。要比对的文件名取自 `build_fonts.JOBS`，并查每份子集并排的 `LICENSE-*.txt` 在不在 |
 | `tools/audit_dist.py` | 出包审计，两个方向都查：该排除的（开发脚本、崩溃日志、依赖表、`docs/`）一样不许在；该带的按源码树推出 `game/` 应有的每个文件，少一个报一个，`README.md` 还要逐字对上本地那份 |
