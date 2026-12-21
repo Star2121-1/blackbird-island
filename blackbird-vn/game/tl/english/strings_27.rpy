@@ -81,7 +81,7 @@ translate english strings:
 
     # 10_spots.rpy:91
     old "我记住的是背面那两个字的笔画：写得很用力，末笔拖出去了一点。"
-    new "What I kept was the strokes of the two characters on the back: written hard, the last stroke dragged out a little."
+    new "What I kept was the strokes of the two words on the back: written hard, the last stroke dragged out a little."
 
     # 10_spots.rpy:100
     old "那张摊开的纸，第三条底下还有一格。"
@@ -89,7 +89,7 @@ translate english strings:
 
     # 10_spots.rpy:101
     old "格子上印着两个字：复核人。"
-    new "Two characters printed in the box: review signatory."
+    new "Two words printed in the box: review signatory."
 
     # 10_spots.rpy:103
     old "方廷用两根手指点了点它。他说，一栏空白有两种可能。"

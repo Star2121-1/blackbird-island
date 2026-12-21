@@ -49,7 +49,7 @@ translate english strings:
 
     # 01_data.rpy:28
     old "三天前出现在公寓门缝下。邀请函上只写了五个字：临东海事件。没有落款，没有解释。"
-    new "Appeared under the apartment door three days ago. The invitation said only five characters: the Lingdonghai incident. No signature, no explanation."
+    new "Appeared under the apartment door three days ago. The invitation said only: the Lingdonghai incident. No signature, no explanation."
 
     # 01_data.rpy:28
     old "第一章"
@@ -125,7 +125,7 @@ translate english strings:
 
     # 01_data.rpy:44
     old "词是周亦安替沈南舟挑的。可邀请函上的五个字，是沈南舟自己写的。"
-    new "The words were chosen by Zhou Yi'an for Shen Nanzhou. But the five characters on the invitation, Shen Nanzhou wrote himself."
+    new "The words were chosen by Zhou Yi'an for Shen Nanzhou. But the words on the invitation, Shen Nanzhou wrote himself."
 
     # 01_data.rpy:47
     old "守望者的绣标"

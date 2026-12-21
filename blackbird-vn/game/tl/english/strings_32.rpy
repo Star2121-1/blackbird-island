@@ -13,7 +13,7 @@ translate english strings:
 
     # 12_days.rpy:133
     old "停的原因，我在旁边写了一个字：远。"
-    new "Beside each stop I wrote one character for why: far."
+    new "Beside each stop I wrote one word for why: far."
 
     # 12_days.rpy:139
     old "那只杯子，今天被收走了。"

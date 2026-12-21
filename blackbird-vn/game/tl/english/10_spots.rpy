@@ -160,7 +160,7 @@ translate english spot_face_257f5509:
 translate english spot_face_868b03c7:
 
     # N "我记住的是背面那两个字的笔画：写得很用力，末笔拖出去了一点。"
-    N "What I kept was the strokes of the two characters on the back: written hard, the last stroke dragged out a little."
+    N "What I kept was the strokes of the two words on the back: written hard, the last stroke dragged out a little."
 
 # game/10_spots.rpy:100
 translate english spot_blankcol_86128845:
@@ -172,7 +172,7 @@ translate english spot_blankcol_86128845:
 translate english spot_blankcol_4ae05a46:
 
     # N "格子上印着两个字：复核人。"
-    N "Two characters printed in the box: review signatory."
+    N "Two words printed in the box: review signatory."
 
 # game/10_spots.rpy:102
 translate english spot_blankcol_23bba7be:

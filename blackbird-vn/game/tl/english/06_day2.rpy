@@ -784,7 +784,7 @@ translate english ch9_7b029420:
 translate english ch9_7a6fa936:
 
     # WANG "我写的是目击者。那三个字，是我写的。"
-    WANG "What I wrote was witness. Those three words were mine."
+    WANG "What I wrote was witness. That word was mine."
 
 # game/06_day2.rpy:170
 translate english ch9_1d51212e:

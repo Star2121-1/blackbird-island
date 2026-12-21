@@ -153,7 +153,7 @@ translate english strings:
 
     # 06_day2.rpy:169
     old "我写的是目击者。那三个字，是我写的。"
-    new "What I wrote was witness. Those three words were mine."
+    new "What I wrote was witness. That word was mine."
 
     # 06_day2.rpy:170
     old "我没有接话。我看见了这句话落下去之后的东西——那辆车确实是他开的，可被撞的人，在那一刻之前，已经死了。承认开车，不等于，杀了谁。"

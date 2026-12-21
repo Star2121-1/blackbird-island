@@ -17,7 +17,7 @@ translate english strings:
 
     # 12_days.rpy:57
     old "他停在那四个字上。"
-    new "He stopped at those four characters."
+    new "He stopped at those words."
 
     # 12_days.rpy:58
     old "“有意思的是，”他说，“一个坐在屋里的人，记的是外头那一套。”"

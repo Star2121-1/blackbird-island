@@ -141,7 +141,7 @@ translate english strings:
 
     # 14_rounds_cd.rpy:84
     old "同一只手。这四个字她是对着册子说的，不是对着人说的。"
-    new "The same hand. She said those four words to the notebook, not to a person."
+    new "The same hand. She said those words to the notebook, not to a person."
 
     # 14_rounds_cd.rpy:89
     old "“先生，补不补那一栏，您定。”\\n\\n那道锁是上岛那天换的，钥匙只有一把，在他那里。昨夜开这道门的，是他，还是他口中那个“人”，他没有讲。\\n\\n主人不会沉默。他理了理袖口，没有回头看那张纸。他看着的是我。杯底抽出来的那一截浅白的纸留在桌角，只压出一个浅淡的杯印。"

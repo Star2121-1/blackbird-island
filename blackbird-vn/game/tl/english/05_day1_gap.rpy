@@ -280,7 +280,7 @@ translate english ch4_a8b59635:
 translate english ch4_ce83f6b7:
 
     # N "这三个字让我感到一阵不适。不是因为恐惧——而是因为我认出了这种记法。"
-    N "Those three characters made me uneasy. Not fear — I recognized the notation."
+    N "That notation made me uneasy. Not fear — I recognized the notation."
 
 # game/05_day1_gap.rpy:70
 translate english ch4_77ee6e70:

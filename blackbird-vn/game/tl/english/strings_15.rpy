@@ -21,7 +21,7 @@ translate english strings:
 
     # 05_day1_gap.rpy:69
     old "这三个字让我感到一阵不适。不是因为恐惧——而是因为我认出了这种记法。"
-    new "Those three characters made me uneasy. Not fear — I recognized the notation."
+    new "That notation made me uneasy. Not fear — I recognized the notation."
 
     # 05_day1_gap.rpy:70
     old "刚才在走廊里见过他。他去了王剑的房间。"

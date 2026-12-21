@@ -160,7 +160,7 @@ translate english day2_pass_1327bfc1:
 translate english day2_pass_e9fbb666:
 
     # N "他停在那四个字上。"
-    N "He stopped at those four characters."
+    N "He stopped at those words."
 
 # game/12_days.rpy:58
 translate english day2_pass_333bffd4:
@@ -394,7 +394,7 @@ translate english day4_pass_97b280bc:
 translate english day4_pass_4191c913:
 
     # GU "停的原因，我在旁边写了一个字：远。"
-    GU "Beside each stop I wrote one character for why: far."
+    GU "Beside each stop I wrote one word for why: far."
 
 # game/12_days.rpy:143
 translate english day5_pass_46bf48d4:
