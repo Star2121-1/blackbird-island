@@ -37,3 +37,19 @@
 - 到达目标轮次上限。
 
 早上看 `git log` 与本文件的队列状态即可。
+
+## 审计记录
+
+### 第 1 批（英文截图）
+
+| 图 | 结论 |
+| --- | --- |
+| `12_help.png` | 正文在框内，无越界。 |
+| `14_history.png` | 版式正常，`REPLAY` 按钮已在。条目正文是 `_FakeHist` 的硬编码中文种子，属截图夹具，不是漏译。 |
+| `13_save.png` | 格子正常；旧档没有章节摘要键，只显示时间，符合预期。 |
+| `09_gallery.png` | 证据名、简报、章名均为英文；`Collected 33 / 33 items` 正常。 |
+
+待看：`01_menu`、`03_card`、`03b_card_num`、`04_explore`、`05_debate`、
+`06_debate_hit`、`07_hangman`、`08_result`、`10_navigation`、`11_preferences`、
+`15_daypass`、`16_legend`、`17_final`、`18_result_cum`、`19_confirm`、
+`20_debate_done`、`21_debate_spent`、`22_pair`、`22b_pair_blank`。
