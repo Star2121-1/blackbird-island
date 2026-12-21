@@ -43,6 +43,19 @@ init python:
         return renpy.translate_string(s) if s else s
 
 
+    def TR(s):
+        """数据层长句的翻译。
+
+        这些字符串在源码里带转义（换行、引号），翻译表存的是转义后的写法，
+        而运行时拿到的是真正的换行。先还原成表里的写法去查，再把译文里的转义
+        换回真换行。"""
+        if not s:
+            return s
+        key = s.replace("\n", "\\n").replace("\t", "\\t")
+        out = renpy.translate_string(key)
+        return out.replace("\\n", "\n").replace("\\t", "\t")
+
+
     def bb_seat_no(name):
         """席次号。身份靠姓氏 + 席位承担，不靠每人一个色相。"""
         if name not in SEATS:
@@ -757,7 +770,8 @@ screen bb_legend_row(mark, stamp, word, note, fit=False, wc=None):
     # 说明文字一律压到一行：两行会顶穿这一格，和下一格叠在一起。
     frame:
         xsize 960
-        ysize 74
+        # 英文的说明要两行，74 会顶穿格子压到下一格；行高按语言给。
+        ysize (104 if _preferences.language == "english" else 74)
         padding (10, 8)
         background BB_SLIP
         has hbox
@@ -784,6 +798,8 @@ screen bb_legend_row(mark, stamp, word, note, fit=False, wc=None):
                     xalign 0.5
                     yalign 0.5
                     style "bb_body_sub"
+                    # COUNTER-QUESTION 这类长词在 250 的样张格里放不下。
+                    size (20 if _preferences.language == "english" else BB_T_SUB)
                     color (wc if wc else bb_ink)
             if stamp:
                 add stamp:
@@ -1152,11 +1168,11 @@ screen bb_debate(d):
         text bb_who(d.cur().speaker) style "say_who"
         # 版面宽 1080 减 BB_PAD_PAGE 左右各 44，正文只许排到 992；
         # 原来写 1020，换行的行尾会顶到纸的右内沿，右边距看着只有左边距的一半。
-        text _(d.cur().text) style "say_what" xsize 992
+        text TR(d.cur().text) style "say_what" xsize 992
         if d.selected:
             # 举起的那一条写了什么，就压在句子底下。原来写进批注框，而批注框与发言页
             # 同位同尺寸——一选证据，正在抵的那句话就被摘要盖掉，玩家只能凭记忆按反驳。
-            text _(EVIDENCE[d.selected].brief) style "bb_micro" color bb_gold_dark xsize 992
+            text TR(EVIDENCE[d.selected].brief) style "bb_micro" color bb_gold_dark xsize 992
         text bb_line_label(d.i, len(d.statements)) style "bb_micro"
 
     frame:
@@ -1232,7 +1248,7 @@ screen bb_debate(d):
                 has vbox
                 spacing 10
                 text _("批　注") style "bb_micro" color bb_pencil
-                text _(d.message) style "bb_body_sub" xsize 992
+                text TR(d.message) style "bb_body_sub" xsize 992
                 text _("（点击批注收起，句子还在）") style "bb_micro" color bb_edge_txt xalign 1.0
 
 
@@ -1414,7 +1430,8 @@ screen bb_pair(sel, line):
                 spacing 12
                 if _id:
                     text _(EVIDENCE[_id].name) style "bb_label" color bb_gold_dark xsize 640
-                    text _(EVIDENCE[_id].brief) style "bb_body_sub" xsize 640
+                    # 英文简报更长：降一档字号，免得把章节行顶出 230 高的便签。
+                    text TR(EVIDENCE[_id].brief) style "bb_body_sub" xsize 640 size (22 if _preferences.language == "english" else BB_T_SUB)
                     text _(EVIDENCE[_id].chapter) style "bb_micro" color bb_pencil
                 else:
                     text _("空着") style "bb_label" color bb_pencil xalign 0.5 yalign 0.5
@@ -1580,5 +1597,5 @@ screen bb_gallery():
                 vbox:
                     spacing 6
                     text _(e.name) style "bb_body_sub" color bb_gold_dark
-                    text _(e.brief) style "bb_body_sub" xsize 820
+                    text TR(e.brief) style "bb_body_sub" xsize 820
                     text TN("—— 手稿 · ") + TN(e.chapter) style "bb_micro" color bb_pencil

@@ -131,7 +131,7 @@ screen bb_app_ev():
                         spacing 2
                         text _(_e.name) style "bb_label" color bb_gold_dark
                         text _(_e.chapter) style "bb_micro" color bb_pencil
-                text _(_e.brief) style "bb_body_sub" xsize 630
+                text TR(_e.brief) style "bb_body_sub" xsize 630
 
                 # 并排索引：只列两件都已经在手的，只抄 PAIRS 里正文的原句。
                 # 这一页不评分、不发证据，也不替玩家挑哪一对该摆上桌——
