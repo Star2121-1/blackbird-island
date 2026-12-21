@@ -732,6 +732,40 @@ def main():
     build_photo_border()
     build_preview()
     build_sel_ink()
+    # 转场遮罩放在最后：paper_sheet 吃全局随机数，插在中间会换掉后面每张素材的颗粒。
+    build_motion_masks()
+
+
+def build_motion_masks():
+    """转场遮罩（灰度 L 模式）。ImageDissolve 里白色先换场：
+    - tr_ink   墨晕：中心先化开，边缘最后；径向渐变叠一层模糊噪声，避免机械圆。
+    - tr_page  翻页：右侧先翻过去，斜约 6 度的软边。
+
+    只画这两张，不碰其他素材。要单独重建时不要整跑 main()（它会重写已入库的纸面），
+    用：
+        python -c "import importlib.util,sys; spec=importlib.util.spec_from_file_location('bua','blackbird-vn/tools/build_ui_assets.py'); m=importlib.util.module_from_spec(spec); sys.argv=['x']; spec.loader.exec_module(m); m.build_motion_masks()"
+    """
+    import numpy as np
+    from scipy import ndimage
+
+    W, H = 1920, 1080
+    rng = np.random.default_rng(20091117)
+    yy, xx = np.mgrid[0:H, 0:W]
+
+    cx, cy = W * 0.5, H * 0.48
+    r = np.sqrt(((xx - cx) / (W * 0.62)) ** 2 + ((yy - cy) / (H * 0.62)) ** 2)
+    base = np.clip(1.0 - 0.92 * r, 0.0, 1.0)
+    noise = ndimage.gaussian_filter(rng.standard_normal((H, W)), sigma=42)
+    noise = (noise - noise.min()) / max(1e-6, noise.max() - noise.min())
+    ink = np.clip(base * 0.85 + noise * 0.30, 0.0, 1.0)
+    ink = ndimage.gaussian_filter(ink, sigma=5)
+    Image.fromarray((ink * 255).astype("uint8"), "L").save(os.path.join(OUT, "tr_ink.png"))
+
+    d = (xx - W * 0.5) + (yy - H * 0.5) * 0.11
+    band = np.clip((d + W * 0.55) / (W * 1.1), 0.0, 1.0)
+    band = ndimage.gaussian_filter(band, sigma=16)
+    Image.fromarray((band * 255).astype("uint8"), "L").save(os.path.join(OUT, "tr_page.png"))
+    print("motion masks: tr_ink.png tr_page.png")
 
 
 if __name__ == "__main__":

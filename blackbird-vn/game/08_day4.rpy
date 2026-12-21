@@ -9,7 +9,7 @@
 # ---------------- 第十四章：名单 ----------------
 label ch14:
     call screen bb_card("第十四章", "名单", "第八个名字，被墨擦掉了。", "十一月二十日", BB_SNAP("bg_hall_table.jpg"), mood="dread")
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_ink
     N "雾退了一整夜。"
     N "十一月二十日，清晨。大厅里，那张脸还搁在桌上，正对那只空杯。没有人动它。"
     N "林晚把卷宗里那张封装记录放在桌角。"
@@ -20,7 +20,7 @@ label ch14:
     N "她合上那张纸。她把它收回大衣口袋。动作很慢，像在收一份尸检报告。"
     N "我把这个数记住了。三。"
     $ ev_give("seal_rec")
-    scene bg_study
+    scene bg_study with bb_tr_page
     N "清晨，我又去了趟书房，把那份名单从桌上抽出来。"
     N "当时，我的目光停在陈默。名单上最后一个名字，我没有看清。"
     N "这次，我直接看了。"
@@ -38,7 +38,7 @@ label ch14:
 # ---------------- 第十五章：见证 ----------------
 label ch15:
     call screen bb_card("第十五章", "见证", "复核这件事，本身，就是一次到场。", "十一月二十日", BB_SNAP("bg_hall_table.jpg"))
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_page
     N "大厅里，雾快散了。赵寒站了起来。他没有看任何人。"
     ZHAO "我父亲查到的那一半，我记下来了。"
     N "他从内袋取出一张对折的纸。摊开。折痕裂了一声。他把它压平，按在桌沿上。"
@@ -72,7 +72,7 @@ label ch15:
     N "没有人多问一句。外面什么时候会注意到，没有人说得清。"
     SU "一通电话，都打不出去了。八个人。"
     call bb_search("bg_shore", "礁石 · 退潮之后", SHORE_SPOTS_D4)
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_page
     N "雾散尽了。大厅里，只剩那一张摊开的纸，和那一栏空的。"
     call bb_search("bg_hall_table", "大厅 · 摊开的那张纸", TABLE_SPOTS_D4)
     jump ch16

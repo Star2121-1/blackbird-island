@@ -18,7 +18,7 @@ label ch7:
     GU "又是这个陈。这次，它有了一个身份——守望者。"
     GU "我忽然明白了一件事：我一直在找陈是谁，却从来没有想过，陈可能不是一个名字，而是两代人。"
     GU "窗外的雨没有停。"
-    scene bg_hall_ring
+    scene bg_hall_ring with bb_tr_ink
     ME "天亮的时候，我睡不着。"
     ME "我确定我姓陈。我确定我叫陈默。"
     ME "我确定我在杭州住过——或者，我记不清了。"
@@ -131,7 +131,7 @@ label ch8:
 # ---------------- 第九章：摆好的尸体 ----------------
 label ch9:
     call screen bb_card("第九章", "摆好的尸体", "八只杯，一只空着，自始至终没人碰。", "十一月十八日", BB_SNAP("bg_hall_table.jpg"), mood="dread")
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_page
     N "我进大厅的时候，刚过九点。环形沙发撤掉了，换成一张八仙桌。"
     N "桌上摆着八只杯。名单上，八个名字，一人一只。"
     N "七只满着的，正着放；空的那只，倒扣在正对门的位置。"

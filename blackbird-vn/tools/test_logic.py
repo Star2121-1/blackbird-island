@@ -222,7 +222,7 @@ check("取回来的这一局和存进去的是同一本账",
 stale = dict(full.__getstate__())
 for k in ("__version__", "max_bullets", "head", "sub", "spent", "heard", "broken",
           "counters", "passes", "done", "message", "selected", "i", "silence",
-          "silence_total"):
+          "silence_total", "fx", "fx_seq"):
     stale.pop(k, None)
 zombie = Debate.__new__(Debate)
 if hasattr(zombie, "__setstate__"):
@@ -232,9 +232,10 @@ else:
     # 字段一个都补不出来，进界面读第一格就 AttributeError。
     zombie.__dict__.update(stale)
 need = ("spent", "heard", "broken", "counters", "passes", "done", "message",
-        "selected", "i", "silence", "silence_total", "max_bullets", "head", "sub")
+        "selected", "i", "silence", "silence_total", "max_bullets", "head", "sub",
+        "fx", "fx_seq")
 lacking = [k for k in need if not hasattr(zombie, k)]
-check("旧档缺的 14 个字段被补齐（缺 %d 个）" % len(lacking), not lacking)
+check("旧档缺的 %d 个字段被补齐（缺 %d 个）" % (len(need), len(lacking)), not lacking)
 check("补齐之后的沉默总数算得对", zombie.silence_total == full.silence_total)
 # 补齐之后还能真的打一局：进界面第一件事就是 seat_state()，它读 broken/done。
 zombie.i = 0

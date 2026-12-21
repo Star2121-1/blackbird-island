@@ -10,7 +10,7 @@
 # ---------------- 第十七章：大厅 · 第七席 ----------------
 label ch17:
     call screen bb_card("第十七章", "第七席", "七只满的。那只空的，正对门口。", "十一月二十一日", BB_SNAP("bg_hall_table.jpg"), mood="dread")
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_ink
     N "我进大厅，先数了一遍人。"
     N "七个。"
     N "王剑昨夜，跟着雾，走出了庄园，没有回来。他没有出岛。小艇的缆绳，是从旧缆桩上解开的。没有人提这件事。"
@@ -52,7 +52,7 @@ label ch17:
 # ---------------- 第十八章：大厅 · 收杯 ----------------
 label ch18:
     call screen bb_card("第十八章", "收杯", "那只正对门口的空杯，不在了。", "十一月二十一日", BB_SNAP("bg_hall_table.jpg"))
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_ink
     N "十一月二十一日，上午。我又下了一趟大厅。"
     N "八仙桌还在大厅里。日头斜斜地落进窗里。七只满着的杯子，在日头里亮着。"
     N "那只正对门口的空杯，不在了。"
@@ -85,7 +85,7 @@ label ch18:
 # ---------------- 第十九章：待一夜 ----------------
 label ch19:
     call screen bb_card("第十九章", "待一夜", "那只杯子，为什么是今天被收走的。", "十一月二十一日", BB_SNAP("bg_bedroom_day.jpg"), mood="night")
-    scene bg_bedroom_day
+    scene bg_bedroom_day with bb_tr_ink
     N "我把自己关在房间里，很久。"
     ME "我一直在想，那只杯子，为什么是今天被收走的。"
     N "日头从窗缝里落进来，一条很窄。我躺着，听海浪一下一下打在礁石上。我想起沈南舟早先说过的那一句。他说东翼是他一个人待的地方。每年，他回来，待一夜。守。"

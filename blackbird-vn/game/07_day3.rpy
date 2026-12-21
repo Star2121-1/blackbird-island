@@ -9,7 +9,7 @@
 # ---------------- 第十章：空杯 ----------------
 label ch10:
     call screen bb_card("第十章", "空杯", "那只空杯还搁在原位，倒扣着。", "十一月十九日", BB_SNAP("bg_hall_table.jpg"))
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_ink
     N "天亮了。"
     N "雾比夜里更厚，从敞着的窗漫进来，落在八仙桌上。"
     N "七只满着的杯子，是仆从每清早续的水。没有人争这件事。"
@@ -24,7 +24,7 @@ label ch10:
     N "我不记得，那天夜里，我有没有写下过什么。也不记得，我到底，有没有在。"
     N "对“陈默”这个名字，我一直有一种古怪的保护。我不愿去想它属于谁。"
     N "也不愿去分清楚，哪一段记忆，是我的，哪一段，是他的。"
-    scene bg_corridor
+    scene bg_corridor with bb_tr_ink
     N "我走出大厅。"
     N "走廊尽头，正门的门楣下面，贴着一小片纸。"
     N "一张便签。没有字。只画了一个记号。"
@@ -44,7 +44,7 @@ label ch10:
     SHEN "那只空着的，"
     SHEN "不用收。"
     N "他说的是那只杯。他站在桌的这一头，我站在雾里，看着那一头。"
-    scene bg_hall_table
+    scene bg_hall_table with bb_tr_page
     N "我回到自己的位子上，坐下。"
     N "天亮了。雾还压着一层，落在那只空杯上，没有散。"
     jump ch11

@@ -53,7 +53,7 @@ label ch2:
 # ---------------- 第四章：档案（书房 · 照片袋 · 顾言笙笔记其一） ----------------
 label ch4:
     call screen bb_card("第四章", "档案", "像是在等我们找到。", "十一月十七日", BB_SNAP("bg_study.jpg"))
-    scene bg_study
+    scene bg_study with bb_tr_ink
     N "苏蔓从书架最里侧的暗格里抽出一个牛皮纸袋。"
     N "我打开纸袋，里面是一叠照片。边缘已经泛黄，但保存得相当完好。"
     scene bg_bridge_night
@@ -90,7 +90,7 @@ label ch4:
     N "这个触感，我不应该知道是什么感觉——但我已经知道了。这不对。这些细节，我不该有印象。但我有了。"
     call bb_search("bg_study", "书房 · 暗格里的纸袋", STUDY_SPOTS_D1)
     $ bb_day = "二〇二五年十一月四日"
-    scene bg_hangzhou
+    scene bg_hangzhou with bb_tr_archive
     N "十一月四日，晴。"
     GU "备忘录的内容只有一段话："
     N "关于临东海大桥交通事故，经初步核查，肇事车辆已确认。但因涉及相关人员利益，建议暂不公开车牌信息，待进一步调查后再做处理。"
@@ -108,7 +108,7 @@ label ch4:
 # ---------------- 第五章：夜话（书房 · 赵寒与苏蔓 · 顾言笙笔记其二） ----------------
 label ch5:
     call screen bb_card("第五章", "夜话", "窗外传来海浪撞击礁石的声音。", "十一月十七日", BB_SNAP("bg_study_night.jpg"), mood="night")
-    scene bg_study_night
+    scene bg_study_night with bb_tr_ink
     N "窗外传来海浪撞击礁石的声音，规律而沉闷，像某种缓慢的心跳。"
     ME "你在看什么？"
     SU "我在数。"
@@ -148,7 +148,7 @@ label ch5:
     SU "九点，大厅见。"
     N "我只知道一件事：我隐约觉得，自己对那晚的死亡负有某种责任。"
     $ bb_day = "二〇二五年十一月五日"
-    scene bg_hangzhou
+    scene bg_hangzhou with bb_tr_archive
     N "十一月五日，阴。"
     GU "但王剑在案发后第三天提交了“自首书”，声称自己不是肇事者，只是目击者。"
     N "矛盾在哪里？"

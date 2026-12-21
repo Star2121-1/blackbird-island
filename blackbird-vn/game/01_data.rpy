@@ -109,6 +109,28 @@ init -1 python:
             return "十" + BB_CN[n - 10]
         return str(n)
 
+    def bb_lang():
+        """当前语言。纯 Python 自检（test_logic）里没有 _preferences，回落成默认。"""
+        try:
+            return _preferences.language
+        except Exception:
+            return None
+
+    # 章节名的序数。图鉴要按章节排，而 BB_CH_ORDER 是证据表的落笔顺序
+    # （第一章、第三章、第六章……第二章），不是读的顺序。
+    _CN_DIGIT = {d: i for i, d in enumerate(BB_CN)}
+    _CN_DIGIT.pop("零", None)
+
+    def bb_ch_num(ch):
+        """“第二十三章” → 23；“序章” → 0。只认到二十九，认不出的排到最后。"""
+        s = ch[1:-1] if ch.startswith("第") and ch.endswith("章") else ch
+        if s.startswith("序"):
+            return 0
+        if "十" in s:
+            a, _, b = s.partition("十")
+            return 10 * _CN_DIGIT.get(a, 1) + _CN_DIGIT.get(b, 0)
+        return _CN_DIGIT.get(s, 99)
+
     def ev_give(eid):
         if eid not in have:
             have.add(eid)
@@ -188,7 +210,13 @@ init -1 python:
         """两件都放下才有中间那一行。同一件不算并排。"""
         if not a or not b or a == b:
             return ""
-        return PAIRS.get(frozenset((a, b)), "")
+        s = PAIRS.get(frozenset((a, b)), "")
+        # 引号是屏上加的，所以翻译要在交给屏之前当场做：_() 只是标记，
+        # 拼起来之后 Text 查的是整串。纯 Python 自检里没有这条 API，就原样返回。
+        try:
+            return renpy.translate_string(s) if s else s
+        except Exception:
+            return s
 
     # ---------------- 圆桌发言 ----------------
     class Statement(object):
@@ -265,7 +293,7 @@ init -1 python:
         # 存档里躺着的是这个对象本身（round1..5 是 default 全局），标准 pickle 只
         # __dict__.update，后加的字段不会自己长出来。__version__ 由 __getstate__ 写进档，
         # 旧档没这一行就按 0 算，走 after_upgrade 补齐。
-        __version__ = 1
+        __version__ = 2
 
         def __init__(self, seats, statements, bullets=3, label="大厅 · 第一轮",
                      head="第一轮 · 结算", sub="逼出来的停顿"):
@@ -306,6 +334,12 @@ init -1 python:
                     self.silence_total = sum(
                         1 for s in self.statements
                         if s.weak_to and s.hit_kind == "silence")
+            if version < 2:
+                # 界面用来演“这一记刚落下”的那一层。不是答案，也不是成绩，
+                # 只是让章子、白闪与横震知道该不该播；下个动作就清掉。
+                for k, v in (("fx", ""), ("fx_seq", 0)):
+                    if not hasattr(self, k):
+                        setattr(self, k, v)
 
         def reset(self):
             self.i = 0
@@ -319,6 +353,8 @@ init -1 python:
             self.spent = set()
             self.heard = set()
             self.done = False
+            self.fx = ""
+            self.fx_seq = 0
 
         def cur(self):
             return self.statements[self.i]
@@ -341,6 +377,7 @@ init -1 python:
             # 举起证据不写批注：批注框压在发言页原位，一写就把正在抵的那句话盖掉，
             # 玩家只能凭记忆按"反驳"。正文改由发言页右下角那行供读。
             self.selected = eid
+            self.fx = ""
 
         def rebut(self):
             s = self.cur()
@@ -360,6 +397,8 @@ init -1 python:
                 return
             if s.weak_to and self.selected == s.weak_to and self.i not in self.broken:
                 self.broken[self.i] = s.hit_kind
+                self.fx = s.hit_kind
+                self.fx_seq += 1
                 # 抵中了要响，而且两种抵法两种响法：沉默是压下去的一声闷，
                 # 反问是章子落在纸上的一记。屏幕上的角章是看不见的动作，得有个声音对上。
                 bb_sfx("silence" if s.hit_kind == "silence" else "stamp")
@@ -376,6 +415,8 @@ init -1 python:
             self.bullets -= 1
             self.selected = None
             self.message = s.miss or "这句话没有对得上任何东西。"
+            self.fx = "miss"
+            self.fx_seq += 1
             if self.bullets <= 0:
                 # 用尽的是"判错几次"，不是桌上还剩几句话。早先这里一并置 done，
                 # 三次误按就把没读到的正文连同"只在第一次听到时才到手"的证据一起
@@ -383,14 +424,20 @@ init -1 python:
                 # 而图鉴永远挂着缺一条。句子还得读完：收轮是玩家按的，代价写在他眼前。
                 self.bullets = 0
                 _left = len(self.statements) - len(self.heard)
-                self.message += ("机会用完，剩下的只能听。"
-                                 + ("还有 " + bb_cn(_left) + " 句没有听过。" if _left else ""))
+                if bb_lang() == "english":
+                    self.message += "The chances are spent. You can only listen now."
+                    if _left:
+                        self.message += " %d lines unheard." % _left
+                else:
+                    self.message += ("机会用完，剩下的只能听。"
+                                     + ("还有 " + bb_cn(_left) + " 句没有听过。" if _left else ""))
 
         def advance(self):
             """听完一句往下走；走到末尾就回到第一句，重听一轮。
             沉默不是靠一次听完逼出来的。"""
             self.selected = None
             self.message = ""
+            self.fx = ""
             if self.i + 1 >= len(self.statements):
                 self.passes += 1
                 self.i = 0
@@ -415,6 +462,8 @@ init -1 python:
                     ev_give(g)
 
         def result_lines(self):
+            if bb_lang() == "english":
+                return self.result_lines_en()
             L = []
             if self.silence == self.silence_total:
                 L.append(bb_cn(self.silence_total) + "处沉默，一处不多。")
@@ -435,6 +484,29 @@ init -1 python:
                 if len(self.statements) - len(self.heard):
                     L.append("剩下的话，留到第二天再问。")
             L.append("没有人被指认。沉默也不是证据。")
+            return L
+
+        def result_lines_en(self):
+            """英文的结算行整句写出，不走“汉字数 + 碎片”的拼法：
+            中文靠 bb_cn 拼数，英文的语序和量词都不同，拼出来只会是病句。"""
+            L = []
+            if self.silence == self.silence_total:
+                L.append("%d silences. Not one more." % self.silence_total)
+                L.append("Everyone who had to stop did. No one added a word.")
+            elif self.silence == 0:
+                L.append("No one stopped.")
+                L.append("By the end of the round I had not forced out a word.")
+            else:
+                L.append("%d silences. %d lines left, spoken."
+                         % (self.silence, self.silence_total - self.silence))
+            if self.counters:
+                L.append("The host did not fall silent. He pushed the question back "
+                         "to me - that one is not a win.")
+            if self.bullets <= 0:
+                L.append("The chances to rebut are spent.")
+                if len(self.statements) - len(self.heard):
+                    L.append("The rest, ask again tomorrow.")
+            L.append("No one was named. Silence is not evidence either.")
             return L
 
         def jump_to(self, name):

@@ -25,6 +25,9 @@ init python:
     build.destination = "blackbird-dists"
 
     build.classify("game/99_shots.rpy*", None)
+    # 翻译目录里也有 99_shots 的生成文件（tl/english/99_shots.rpy），
+    # 上面那条只匹配 game/ 这一层，管不到它。
+    build.classify("game/tl/**/99_shots.rpy*", None)
     build.classify("game/saves/**", None)
     build.classify("game/cache/**", None)
     build.classify("shots/**", None)

@@ -12,6 +12,10 @@ screen bb_shot_dim():
 
 
 label shot_all:
+    # 截图要可复现：机位的取景取决于这一屏停了多久，统一关掉过渡动画。
+    # 退出前必须还原——preferences 落在 persistent 里，不还原会把玩家的设置改掉。
+    $ _shot_pref = preferences.transitions
+    $ preferences.transitions = False
     # 键位诚实闸门的料：把引擎真正生效的那几张表抄出来，给 tools/test_content.py 对。
     # 闸门跑在纯 python 里，读不到运行中的 config.keymap——没有这份档，
     # "g 已经废掉"这句话就只能靠人记住。
@@ -102,6 +106,10 @@ label shot_all:
     pause 2.4
     $ _shot("04_explore")
     hide screen bb_explore
+    show screen bb_found(0.63, 0.52)
+    pause 0.3
+    $ _shot("04b_found")
+    hide screen bb_found
 
     $ round1.i = 1
     $ round1.hear_current()
@@ -256,6 +264,7 @@ label shot_all:
         renpy.scene()
 
     $ renpy.end_replay()
+    $ preferences.transitions = _shot_pref
     $ renpy.quit()
     return
 

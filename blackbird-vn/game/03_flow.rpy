@@ -48,6 +48,13 @@ label start:
         $ preferences.afm_time = 0.01
         $ preferences.text_cps = 100000
         $ preferences.transitions = False
+    # 一次性手测开关：让自动播放也走真正的转场与机位。
+    # 默认关；只有开发目录在场（bb_dev）且显式设了 BB_MOTION 才打开。
+    if bb_dev and os.environ.get("BB_MOTION"):
+        $ preferences.transitions = True
+    # 一次性手测开关：BB_LANG=english 时整本切英文跑回归。
+    if bb_dev and os.environ.get("BB_LANG"):
+        $ renpy.change_language(os.environ["BB_LANG"])
     $ bb_silence_won = 0
     $ bb_silence_possible = 0
     $ round1 = Debate(SEATS, ROUND1)
@@ -84,7 +91,7 @@ label story:
 # ---------------- 第一章：抵达 ----------------
 label ch1:
     call screen bb_card("第一章", "抵达", "我到达黑鸟岛的那天，天是灰的。", "十一月十七日", BB_SNAP("bg_dock.jpg"))
-    scene bg_dock
+    scene bg_dock with bb_tr_ink
     N "渡轮从舟山港出发，在海上颠簸了将近四个小时。甲板上只有我一个人——不，还有船老大。"
     N "他抽着烟，烟头在风中明灭，偶尔看我一眼，又迅速移开目光。"
     "船老大" "到了。"
@@ -94,14 +101,14 @@ label ch1:
     ME "当年真相。"
     N "这个词像一根细小的钩子，拽住了我的某种记忆。不是具体的画面，而是一种模糊的、几乎被时间磨平的痛感。"
     ME "我是陈默。自由撰稿人。三十一岁，单身，独居杭州。"
-    scene bg_manor_ext
+    scene bg_manor_ext with bb_tr_ink
     N "渡轮靠岸时，我看见一座白色的建筑物矗立在礁石之上。此刻它灯火通明，像黑暗中一只睁开的眼睛。"
     N "庄园门口站着一个人。"
     SHEN "你就是陈默？"
     ME "是。"
     SHEN "我是沈南舟，这栋庄园的主人。欢迎你来。"
     N "他伸出手，我握住。"
-    scene bg_dock
+    scene bg_dock with bb_tr_page
     call bb_search("bg_dock", "码头 · 下船之前", DOCK_SPOTS)
     ME "其他人呢？"
     SHEN "都在里面。请进。我简要介绍一下——今晚到场的，一共八个人。你们七个，加上我。"
@@ -113,7 +120,7 @@ label ch1:
 
 label ch1_hall:
     call screen bb_card("第一章", "大厅", "大厅里已经有五个人了。", "十一月十七日", BB_SNAP("bg_hall_long.jpg"))
-    scene bg_hall_long
+    scene bg_hall_long with bb_tr_ink
     N "靠窗的位置坐着一个男人，穿黑色风衣，正在看手机。他抬头看了我一眼，眼神锐利得像刀。"
     ZHAO "赵寒。"
     N "然后他低下头继续看手机。"
@@ -159,18 +166,23 @@ label bb_search(bg, place, spots):
             call expression "spot_" + call_id
         return
     while not leaving:
-        $ hint = place + " —— 还有 " + str(len(spots) - len(found)) + " 处没有看过。看完才能走。" if len(found) < len(spots) else place + " —— 看完了。可以走了。"
+        $ hint = bb_hint(place, len(spots) - len(found))
         call screen bb_explore(bg, spots, found, hint)
         if _return[0] == "leave":
             $ leaving = True
+            hide screen bb_found
         else:
             # 翻过的坑现在也点得动（重看）。这一行不许把同一个 id 再塞一遍：
             # "看过 N ／ M"那格直接数 found 的长度，重复一条就报成 5／4，
             # 而"看完才能走"的那道闸门也会提前开。
             $ _sid = _return[1]
-            if _sid not in found:
+            $ _new = _sid not in found
+            if _new:
                 $ found.append(_sid)
             call expression "spot_" + _sid
+            if _new and preferences.transitions:
+                $ _sp = next(s for s in spots if s["id"] == _sid)
+                show screen bb_found(_sp["x"], _sp["y"])
     scene expression bg
     return
 
@@ -237,7 +249,7 @@ label ch3:
     scene bg_hall_long
     N "我在庄园里走了大约二十分钟。我把客人数了一遍。受邀的七位，来了七位。没有人缺席。"
     N "我把这个数先放一放。暂时，我没有对这一个数发问。"
-    scene bg_study
+    scene bg_study with bb_tr_ink
     SU "你刚才去哪了？"
     ME "找沈南舟。有人留了张纸条。"
     N "我把那张纸递给她。她低头看了几秒，眉头皱了起来。"
@@ -305,7 +317,7 @@ label bb_pair_desk():
 # ---------------- 第六章：大厅 · 第一轮 ----------------
 label ch6:
     call screen bb_card("第六章", "大厅", "每人只有一次机会——说完就要等下一个人。", "十一月十七日", BB_SNAP("bg_hall_ring.jpg"))
-    scene bg_hall_ring
+    scene bg_hall_ring with bb_tr_ink
     N "九点的钟声敲响时，大厅里已经坐满了人。长桌被撤走，换成了环形沙发。八个人围坐，中间留着一张矮木几，几面空着。"
     SHEN "各位，感谢配合。我知道你们各自都有事要做，但今晚只有一个目的——让每个人都亲口说出，二〇〇九年十一月十七日那晚，你做了什么。"
     SHEN "顺序随便。谁先说，谁后说。但每人只有一次机会——说完就要等下一个人。中途不能反悔。"
@@ -419,6 +431,7 @@ label bb_debate_run(rt):
             # 批注读完收起：判词留在纸上会挡住下一句的读法，但它不该被忘记——
             # 句子本身还在原位，收掉的只有这一层。
             $ rt.message = ""
+            $ rt.fx = ""
         elif act == "rebut":
             $ rt.rebut()
         elif act == "next":
@@ -451,7 +464,7 @@ label bb_result_card(rt):
 label epilogue:
     if bb_auto:
         $ bb_trace("[AUTO] epilogue")
-    scene bg_hangzhou_night
+    scene bg_hangzhou_night with bb_tr_archive
     $ bb_day = "二〇二五年十一月十五日"
     N "顾言笙的调查笔记。十一月十五日，夜里。"
     GU "把“我是不是”写成“我不知道”的那个人，藏在一个死掉的陈默后面。"
@@ -468,16 +481,26 @@ label epilogue:
     GU "一问，我就得先把我这边查到的全交出去。留着“待查”，他不知道我查到哪儿。"
     GU "十一月十二日我写“停”的那三件——封皮上缺掉的“鸟”字、那册倒填年份的日记、庄园里的两名仆从。这三件，我没有再补一个字。"
     GU "停，也是一种答法。"
-    $ tally = []
-    $ tally.append("手里的证据 " + str(len(have)) + " ／ " + str(len(EVIDENCE)) + " 条。")
-    $ tally.append("逼出的沉默 " + str(bb_silence_won) + " ／ " + str(bb_silence_possible) + " 处。")
-    $ tally.append("第八个名字，我终究没有写下来。")
-    $ tally.append("我没有指认谁。这本书不许我指认谁。")
+    if _preferences.language == "english":
+        # 英文的收账行整句写：中文靠量词和拼接，英文照搬只会是病句。
+        $ tally = [
+            "Evidence in hand %d / %d." % (len(have), len(EVIDENCE)),
+            "Silence drawn out %d / %d." % (bb_silence_won, bb_silence_possible),
+            "The eighth name. I never wrote it down.",
+            "I named no one. The book does not let me.",
+        ]
+    else:
+        $ tally = []
+        $ tally.append("手里的证据 " + str(len(have)) + " ／ " + str(len(EVIDENCE)) + " 条。")
+        $ tally.append("逼出的沉默 " + str(bb_silence_won) + " ／ " + str(bb_silence_possible) + " 处。")
+        $ tally.append("第八个名字，我终究没有写下来。")
+        $ tally.append("我没有指认谁。这本书不许我指认谁。")
     if bb_auto:
         $ bb_trace("[AUTO] 收账 证据 " + str(len(have)) + "／" + str(len(EVIDENCE))
                    + " 沉默 " + str(bb_silence_won) + "／" + str(bb_silence_possible))
     call screen bb_result(bb_silence_won, bb_silence_possible, tally,
                           head="收卷", sub="合上的一页")
+    call bb_roll_credits
     if bb_auto:
         # 存读回归的第二趟：档已经在 start 里读回来了，这里的 have／沉默数是档里的数。
         if os.environ.get("BB_LOAD"):

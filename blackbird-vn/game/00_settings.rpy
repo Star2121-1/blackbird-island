@@ -63,6 +63,9 @@ init 5 python:
     # PageUp/Down 回看、F1 帮助、S 截图（README 已写）、v 朗读（设置里有同一格的开关）。
     config.keymap["choose_renderer"] = []
     config.keymap["hide_windows"] = []
+    # 手柄沿用 8.5.3 的默认映射（A 确认、B 菜单、肩键回退／前进、方向键走焦点）。
+    # 只清掉 Y 那一格：它接的是 hide_windows，而键盘上同一格已经清空。
+    config.pad_bindings["pad_y_press"] = []
     # 空格挂进 dismiss_unfocused：引擎那句对白的 SayBehavior 只在自己拿着键盘焦点时
     # 才认 dismiss 那一格，而默认焦点经不起一次点击——玩家照界面上那句"点击继续"
     # 点过一下，焦点就交到对白页那张全屏按钮手上，空格从此没人接（实测料在
@@ -204,11 +207,23 @@ style bb_seat_countered is bb_seat_text:
 style choice_button is button
 style choice_button_text is bb_button_text
 
+# ---------- 叠印：悬停时的第二道细边 ----------
+# 不做动画，只做静态叠印：不换底图、不换色相，在框线内侧再压一道 1px 墨线。
+# 6px 与 frame_chip_sel_ink 的内线对齐：悬停是"粗外线＋细内线"，
+# 选中本来就是"细外线＋细内线"，两者共用同一套形状语言。
+define bb_chip_over = Fixed(
+    Solid(bb_ink, xfill=True, ysize=1, yalign=0.0, yoffset=6),
+    Solid(bb_ink, xfill=True, ysize=1, yalign=1.0, yoffset=-6),
+    Solid(bb_ink, xsize=1, yfill=True, xalign=0.0, xoffset=6),
+    Solid(bb_ink, xsize=1, yfill=True, xalign=1.0, xoffset=-6),
+)
+
 # ---------- 按钮：纸片 + 12px 位移，不放大不发光 ----------
 style bb_btn is button:
     padding (34, 14)
     background Frame("images/ui/frame_chip.png", 14, 14)
     hover_background Frame("images/ui/frame_chip_hover.png", 14, 14)
+    hover_foreground bb_chip_over
     # 菜单里的"选中"不走金：图例说金细边＝正在说话的那一位，而 ShowMenu／Preference
     # 这类动作一命中就把按钮标成 selected，设置页和侧栏会满屏发金。
     # 双细线是它自己的形状（悬停＝单粗线）。金只留给发言席和手里的证据。
@@ -217,6 +232,8 @@ style bb_btn is button:
     hover_xoffset 6
     selected_xoffset 6
     insensitive_xoffset 0
+    hover_sound "audio/sfx_hover.wav"
+    activate_sound "audio/sfx_press.wav"
 
 style bb_btn_text is bold:
     font bb_sans
@@ -231,10 +248,12 @@ style bb_tab is button:
     padding (26, 14)
     background Frame("images/ui/frame_chip.png", 14, 14)
     hover_background Frame("images/ui/frame_chip_hover.png", 14, 14)
+    hover_foreground bb_chip_over
     selected_background Frame("images/ui/frame_chip_sel_ink.png", 14, 14)
     insensitive_background Frame("images/ui/frame_chip.png", 14, 14)
     hover_xoffset 14
     selected_xoffset 14
+    hover_sound "audio/sfx_hover.wav"
 
 style bb_tab_text is bb_btn_text:
     size BB_T_SUB
@@ -256,6 +275,7 @@ style bb_slot is button:
     # 所以给它挪位。网格间距 12，只挪 6，永远碰不到邻格。
     hover_xoffset 6
     hover_yoffset -6
+    hover_sound "audio/sfx_hover.wav"
 
 style bb_ev is button:
     padding (20, 9)
@@ -273,12 +293,18 @@ style bb_ev_text is bb_btn_text:
     # 菜单侧刚被改成双细线，这里得把金要回来。
     selected_color bb_gold_dark
 
+# 英文的证据名更长：同一条窄轨里降一档字号，宁可小，不要折成三行。
+style bb_ev_text_en is bb_ev_text:
+    size BB_T_MICRO
+
 # 右上角那排快捷芯片借过 bb_ev 的皮，于是也借走了它的金：开了设置页，"设置"
 # 芯片变金；一按"自动"，芯片也变金——可金在这份卷宗里记的是"正在说话的那一位"
 # 和"你手里举着的那条"。快捷栏既不是席位也不是证据，选中只该换形状（双细线），
 # 不该抢一个有含义的色相。
 style bb_qk is bb_ev:
     selected_background Frame("images/ui/frame_chip_sel_ink.png", 14, 14)
+    hover_foreground bb_chip_over
+    hover_sound "audio/sfx_hover.wav"
 
 style bb_qk_text is bb_ev_text:
     selected_color bb_ink
@@ -346,10 +372,15 @@ init python:
         key = "spr_me" if who is None else SPR_FOR.get(who)
         if key is None:
             return
-        for t in renpy.get_showing_tags():
-            if t.startswith("spr_") and t != key:
-                renpy.hide(t)
-        renpy.show(key, at_list=[bb_talk_r])
+        on_stage = {t for t in renpy.get_showing_tags() if t.startswith("spr_")}
+        # 同一个人连说十句：台上已经是这张脸，就一次 show 都不发。
+        # 否则每句都会重开 ATL，立绘在原地闪一下。
+        if on_stage == {key}:
+            return
+        for t in on_stage - {key}:
+            renpy.hide(t)
+        # 关掉「过渡动画」时仍走原来那条完全静态的 bb_talk_r。
+        renpy.show(key, at_list=[bb_talk_in if preferences.transitions else bb_talk_r])
 
     # 台上站的到底是哪张脸。dev 闸门用，剧本一行也不调它。
     # 为什么要有这一只探针：`renpy.show()` 收的是 `tag=`（写成 `show_args=` 不报错，
@@ -642,6 +673,30 @@ init python:
         if f:
             renpy.music.play(f, channel="voice", fadein=0.3)
 
+    def bb_voice_for(text):
+        """日志里的一句话对应哪一条人声。条目里存的是带标签的原串，按纯文本查。"""
+        if not text:
+            return None
+        return BB_VOICE.get(renpy.filter_text_tags(text, allow=set()))
+
+    def bb_voice_replay(text, replay):
+        """日志里的“重听”。replay 是这一页的局部状态，不进存档；
+        只动声道，不碰 BB_VOICE_NOW：那一格记的是对质桌上“这句已经起过”，
+        回放改了它，回到桌上会漏掉该开口的一句。"""
+        f = bb_voice_for(text)
+        if not f:
+            return
+        replay["file"] = f
+        renpy.music.play(f, channel="voice", fadein=0.1)
+
+    def bb_voice_replay_stop(replay):
+        """合上日志（或换到别的菜单页）就把回放收掉，别让一句 mp3 跟着玩家念回正文。"""
+        if replay["file"] is None:
+            return
+        replay["file"] = None
+        BB_VOICE_NOW["file"] = None
+        renpy.music.stop(channel="voice", fadeout=0.2)
+
 
 # ---------- 标题屏的一条判据 ----------
 # 引擎里没有 FileAvailable() 这种屏函数（试过，报错），所以"有没有档"要自己问
@@ -654,6 +709,14 @@ init python:
 
     def bb_is_user_slot(name):
         return all(part.isdigit() for part in name.split("-"))
+
+    # 存档格上的章节摘要。只写 JSON 元数据，不进 pickle：旧档没有这两个键，
+    # FileJson 传 missing 的空串即可，不需要版本号或 __setstate__。
+    def bb_save_json(d):
+        d["bb_chapter"] = getattr(store, "bb_chapter", "") or ""
+        d["bb_scene"] = getattr(store, "bb_scene", "") or ""
+
+    config.save_json_callbacks.append(bb_save_json)
 
     def bb_has_save():
         return any(bb_is_user_slot(n) for n in _list_slots())

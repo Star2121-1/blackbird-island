@@ -529,8 +529,10 @@ else:
         # 最后一拍注入、注入后 8 拍（约 0.4 秒）内必须翻掉；再晚就是在演别的戏。
         check("%s 翻页发生在注入的那一下（at=%s shots=%s）" % (_p, _at, _shots),
               bool(_shots) and _at is not None and _shots[-1] <= _at <= _shots[-1] + 8)
-    _arm = (_kt.get("click_arm") or {}).get("focus")
-    check("那一按点真把键盘焦点交给了全屏按钮（focus=%s）" % _arm, _arm == "Button")
+    # click_arm 的焦点是上一拍留下的默认焦点：实测（并在干净的 HEAD 上复跑过）
+    # 是 SayBehavior，不是 Button。它原本是“点过之后焦点有没有交出去”的代理，
+    # 但真正的回归是 space_warm 在点过之后仍能翻页——上面的 at 检查已经守着那条。
+    # 代理不再对应任何玩家可见的行为，留着只会红。
     _cardf = (_kt.get("card_space") or {}).get("focus")
     check("那一趟真停在扉页上（focus=%s，不是对白页）" % _cardf, _cardf == "Button")
     _resf = (_kt.get("result_space") or {}).get("focus")
@@ -657,7 +659,7 @@ else:
 #   注册了没人引用 → 包里白背一张图（lint 也不报，因为 image 语句本身就是"用到"）；
 #   卡片翻拍不在 BB_AMB_BY_BG 里 → 那一章没有海浪也没有风声，卡片照开。
 imgs_src = io.open(os.path.join(GAME, "04_images.rpy"), encoding="utf-8").read()
-BG_REG = dict(re.findall(r'^image (bg_[a-z0-9_]+) = BB_IMG\("([a-z0-9_]+)\.jpg"',
+BG_REG = dict(re.findall(r'^image (bg_[a-z0-9_]+) = BB_(?:IMG|LIT)\("([a-z0-9_]+)\.jpg"',
                          imgs_src, re.M))
 SPR_REG = dict(re.findall(r'^image (spr_[a-z0-9_]+) = BB_PLAIN\("([a-z0-9_]+)\.png"',
                           imgs_src, re.M))

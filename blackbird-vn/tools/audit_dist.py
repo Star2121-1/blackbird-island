@@ -76,7 +76,9 @@ def expected_game():
     for base, _dirs, files in os.walk(gdir):
         for fn in files:
             rel = os.path.relpath(os.path.join(base, fn), gdir).replace("\\", "/")
-            if rel.startswith(GAME_SKIP_PREFIX) or rel.endswith(GAME_SKIP_SUFFIX):
+            # 99_shots 的开发后门在任何一层都该被排除（game/ 与 tl/english/ 都有）。
+            if (rel.startswith(GAME_SKIP_PREFIX) or rel.endswith(GAME_SKIP_SUFFIX)
+                    or os.path.basename(rel).startswith("99_shots")):
                 continue
             out.add(rel)
     return out
