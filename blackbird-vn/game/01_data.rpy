@@ -414,7 +414,14 @@ init -1 python:
                 return
             self.bullets -= 1
             self.selected = None
-            self.message = s.miss or "这句话没有对得上任何东西。"
+            if bb_lang() == "english":
+                # 整句拼起来之后 Text 查不到表，落空这句必须在当场译好。
+                try:
+                    self.message = renpy.translate_string(s.miss) if s.miss else "That line matched nothing."
+                except Exception:
+                    self.message = "That line matched nothing."
+            else:
+                self.message = s.miss or "这句话没有对得上任何东西。"
             self.fx = "miss"
             self.fx_seq += 1
             if self.bullets <= 0:

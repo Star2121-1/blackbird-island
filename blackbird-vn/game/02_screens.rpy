@@ -913,7 +913,11 @@ screen bb_card(chapter, title, sub, day="", snap=None, mood=None):
     # 水印取的是"第X章"里那个 X，不是倒数第二个字：第十一章原来只剩一个"一"，
     # 和第一章撞，第二十章又撞第十章。字号按字数除，让整块宽度恒定在 460，
     # 三字的水印不会顶出右边。
-    $ num = "序" if chapter == "序章" else (chapter[1:-1] if chapter.startswith("第") and chapter.endswith("章") else "")
+    # 水印取的是“第X章”里那个 X。英文里显示阿拉伯数字，别让一页英文顶着汉字数。
+    if _preferences.language == "english":
+        $ num = "P" if chapter == "序章" else str(bb_ch_num(chapter))
+    else:
+        $ num = "序" if chapter == "序章" else (chapter[1:-1] if chapter.startswith("第") and chapter.endswith("章") else "")
     $ num_size = 460 // max(1, len(num))
 
     # 7% 的墨在两三笔的水印上就散了：第一章那一道横淡到像纸上的脏印，不像数字。
