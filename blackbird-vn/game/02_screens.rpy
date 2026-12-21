@@ -1351,12 +1351,13 @@ screen bb_hangman(hz, picked, msg, fails=0):
             spacing 18
             for i in range(hz["need"]):
                 frame:
-                    xsize 150
+                    # 英文的姓是 3–5 个字母，150 的格子装不下 88px 的“Chen”。
+                    xsize (220 if _preferences.language == "english" else 150)
                     ysize 150
                     padding (0, 0)
                     background BB_SLIP
                     if i < len(picked):
-                        text picked[i] xalign 0.5 yalign 0.5 size BB_T_HERO color bb_ink font bb_serif_b
+                        text picked[i] xalign 0.5 yalign 0.5 size (BB_T_HERO if len(picked[i]) <= 1 else 60) color bb_ink font bb_serif_b
                     else:
                         text _("？") xalign 0.5 yalign 0.5 size BB_T_TITLE color bb_pencil font bb_serif_b
         grid 4 3:

@@ -427,7 +427,7 @@ init -1 python:
                 if bb_lang() == "english":
                     self.message += "The chances are spent. You can only listen now."
                     if _left:
-                        self.message += " %d lines unheard." % _left
+                        self.message += " %d line%s unheard." % (_left, "" if _left == 1 else "s")
                 else:
                     self.message += ("机会用完，剩下的只能听。"
                                      + ("还有 " + bb_cn(_left) + " 句没有听过。" if _left else ""))
@@ -489,16 +489,19 @@ init -1 python:
         def result_lines_en(self):
             """英文的结算行整句写出，不走“汉字数 + 碎片”的拼法：
             中文靠 bb_cn 拼数，英文的语序和量词都不同，拼出来只会是病句。"""
+            def _n(k, word):
+                return "%d %s" % (k, word if k == 1 else word + "s")
+
             L = []
             if self.silence == self.silence_total:
-                L.append("%d silences. Not one more." % self.silence_total)
+                L.append(_n(self.silence_total, "silence") + ". Not one more.")
                 L.append("Everyone who had to stop did. No one added a word.")
             elif self.silence == 0:
                 L.append("No one stopped.")
                 L.append("By the end of the round I had not forced out a word.")
             else:
-                L.append("%d silences. %d lines left, spoken."
-                         % (self.silence, self.silence_total - self.silence))
+                L.append(_n(self.silence, "silence") + ". "
+                         + _n(self.silence_total - self.silence, "line") + " left, spoken.")
             if self.counters:
                 L.append("The host did not fall silent. He pushed the question back "
                          "to me - that one is not a win.")

@@ -69,7 +69,7 @@ translate english strings:
 
     # 12_days.rpy:10
     old "过　夜"
-    new "Passing　the Night"
+    new "Passing the Night"
 
     # 12_days.rpy:10
     old "雾比夜里更厚。东翼那扇门，是凌晨开的。"
