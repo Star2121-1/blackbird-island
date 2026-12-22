@@ -16,6 +16,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(os.path.dirname(ROOT), ".work", "audition")
 AUDIO = os.path.join(ROOT, "game", "audio")
 CAND = os.path.join(os.path.dirname(ROOT), ".work", "audio_dl")
+PROC = os.path.join(os.path.dirname(ROOT), ".work", "audio_processed")
 
 
 def duration(p):
@@ -61,6 +62,15 @@ def main():
                              "CC0 1.0 · 见 docs/audio-sourcing.md"))
     else:
         parts.append("<p class='meta'>.work/audio_dl 里没有候选。</p>")
+
+    proc = sorted(glob.glob(os.path.join(PROC, "*.wav")))
+    parts.append("<h2>候选 · 处理后（七床变体）</h2>")
+    if proc:
+        for p in proc:
+            parts.append(row(p, os.path.relpath(p, OUT_DIR).replace("\\", "/"),
+                             "由 CC0 素材处理而来 · 见 docs/audio-sourcing.md"))
+    else:
+        parts.append("<p class='meta'>.work/audio_processed 里没有变体。</p>")
 
     doc = """<!doctype html><meta charset="utf-8">
 <title>黑鸟岛 · 音频试听</title>
