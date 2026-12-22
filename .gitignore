@@ -29,3 +29,10 @@ blackbird-vn/rapt/
 
 # Python 缓存
 __pycache__/
+
+# Ren'Py 在仓库根目录误跑时留下的运行时产物
+/cache/
+/saves/
+/shots/
+/log.txt
+/traceback.txt
