@@ -41,3 +41,21 @@ translate english strings:
 
     old "归　档"
     new "File It"
+
+    old "理一理"
+    new "Put Them in Order"
+
+    old "把下面这几页按你记得的顺序摆上去。摆错不算错：手稿自己会告诉你它写过什么。"
+    new "Lay these pages out in the order you remember. There is no wrong answer: the manuscript will tell you what it wrote."
+
+    old "对照手稿"
+    new "Compare with the manuscript"
+
+    old "重摆"
+    new "Start over"
+
+    old "收桌"
+    new "Close the desk"
+
+    old "手稿里的顺序"
+    new "The manuscript's order"

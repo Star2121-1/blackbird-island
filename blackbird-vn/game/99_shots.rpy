@@ -266,6 +266,12 @@ label shot_all:
     pause 2.4
     $ _shot("22b_pair_blank")
     hide screen bb_pair
+    $ bb_ord_tray = ["time_window", "pos_c_sheet", "plaque_record"]
+    $ bb_ord_show = True
+    show screen bb_order_desk(["time_window", "pos_c_sheet", "plaque_record", "blank_col", "bridge_count"])
+    pause 2.4
+    $ _shot("22c_order")
+    hide screen bb_order_desk
 
     # 每张背景单独钉一张。BB_IMG 缺图不报错，只是悄悄换成纯色占位，
     # 光查盘上有没有 jpg 还不够——得看引擎真把那一层画上了屏。
