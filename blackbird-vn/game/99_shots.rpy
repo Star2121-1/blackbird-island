@@ -78,6 +78,13 @@ label shot_all:
     show screen say("沈南舟", "我是沈南舟，这栋庄园的主人。欢迎你来。")
     pause 2.4
     $ _shot("02_say")
+    # 阅读档位：同一屏换到“大字＋高反差”，留一张图，再切回标准。
+    $ renpy.set_style_preference("reading", "large")
+    $ renpy.set_style_preference("contrast", "high")
+    pause 0.5
+    $ _shot("02b_say_large_high")
+    $ renpy.set_style_preference("reading", "standard")
+    $ renpy.set_style_preference("contrast", "paper")
     hide screen say
 
     $ ev_give("invite")
