@@ -62,6 +62,11 @@ label start:
     # 不用 default 变量传，因为 Start() 会把 default 重新初始化。
     $ bb_reread = bool(persistent.bb_reread_mode)
     $ persistent.bb_reread_mode = False
+    $ _reread_at = persistent.bb_reread_target if bb_reread else None
+    $ persistent.bb_reread_target = None
+    if bb_dev and os.environ.get("BB_REREAD_AT"):
+        $ bb_reread = True
+        $ _reread_at = os.environ["BB_REREAD_AT"]
     $ bb_silence_won = 0
     $ bb_silence_possible = 0
     $ round1 = Debate(SEATS, ROUND1)
@@ -75,6 +80,16 @@ label start:
         jump shot_all
     if bb_dev and os.environ.get("BB_KEYTEST"):
         jump keytest
+    if _reread_at and renpy.has_label(_reread_at):
+        # 重读跳章：证据直接补齐（玩家已经通关，谈不到剧透），
+        # 之前几轮标成已结束，免得下一次进到旧的对质。
+        $ _day = int(_reread_at[3])
+        $ _rounds = [round1, round2, round3, round4, round5]
+        $ [_r.end() for _r in _rounds[:_day]]
+        $ have.update(EVIDENCE)
+        $ bb_silence_won = 0
+        $ bb_silence_possible = 0
+        jump expression _reread_at
     jump story
 
 
@@ -457,6 +472,13 @@ label bb_debate_run(rt, rule=""):
 
 
 label bb_result_card(rt):
+    if bb_reread:
+        # 重读不记账：只把这一轮的判词摆出来，不动六日的总账。
+        $ _lines = ([rt.message] if rt.message else []) + rt.result_lines()
+        call screen bb_result(rt.silence, rt.silence_total, _lines,
+                              head=("Reread - not counted" if _preferences.language == "english" else "重读 · 不计账"),
+                              sub=rt.sub)
+        return
     # 六日的账要合到一处算，所以每结算一轮就往总账上记一笔。
     if bb_auto:
         $ bb_trace("[AUTO] result " + rt.head + " " + str(rt.silence) + "/" + str(rt.silence_total))

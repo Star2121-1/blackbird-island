@@ -13,6 +13,7 @@
 
 default persistent.bb_cleared = False
 default persistent.bb_reread_mode = False
+default persistent.bb_reread_target = None
 default bb_reread = False
 
 init python:
@@ -105,6 +106,20 @@ init python:
     def bb_set_reread():
         store.persistent.bb_reread_mode = True
 
+    # 安全的跳章点：都是“过夜”之后、下一日之前的那一页。
+    # 中段的 ch 标签带着 found／sel／场景和当日对质，跨过去要重建一堆状态，不跳。
+    BB_REREAD_CHAPTERS = [
+        ("day1_pass", "第二日 · 第七至第九章", "Day Two · Chapters 7–9"),
+        ("day2_pass", "第三日 · 第十至第十三章", "Day Three · Chapters 10–13"),
+        ("day3_pass", "第四日 · 第十四至第十六章", "Day Four · Chapters 14–16"),
+        ("day4_pass", "第五日 · 第十七至第十九章", "Day Five · Chapters 17–19"),
+        ("day5_pass", "第六日 · 第二十至第二十四章", "Day Six · Chapters 20–24"),
+    ]
+
+    def bb_reread_go(target):
+        store.persistent.bb_reread_mode = True
+        store.persistent.bb_reread_target = target
+
     config.overlay_screens.append("bb_marginalia")
 
 
@@ -125,3 +140,17 @@ screen bb_marginalia():
                 text ("Gu Yansheng's note" if _preferences.language == "english"
                       else "顾言笙的批注") style "bb_micro" color bb_pencil
                 text _m style "bb_note" xsize 310
+
+
+screen bb_reread_select():
+    tag menu
+    use game_menu("重读 · 挑一章", scroll="fixed"):
+        vbox:
+            xsize 1090
+            spacing 14
+            text ("Rereading is not counted: evidence is filled in by chapter and silence is not tallied. Pick a chapter and the dossier opens at that night's seam."
+                  if _preferences.language == "english"
+                  else "重读不记账：证据按章补齐，沉默数不计。挑一章，只是从一个过夜的接缝翻开。") style "bb_body_sub" xsize 1000
+            textbutton ("Start from the beginning" if _preferences.language == "english" else "从头开始") action [Function(bb_reread_go, None), Start()] style "bb_btn" text_style "bb_btn_text"
+            for _label, _zh, _en in BB_REREAD_CHAPTERS:
+                textbutton (_en if _preferences.language == "english" else _zh) action [Function(bb_reread_go, _label), Start()] style "bb_btn" text_style "bb_btn_text"
