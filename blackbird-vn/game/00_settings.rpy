@@ -484,13 +484,15 @@ init python:
         "bg_bridge_night": "mus_room",
     }
     BB_MUS_FILE = {
-        "mus_hall": "audio/mus_hall.wav",
-        "mus_sea": "audio/mus_sea.wav",
-        "mus_room": "audio/mus_room.wav",
-        "mus_night": "audio/mus_night.wav",
-        "mus_dread": "audio/mus_dread.wav",
-        "mus_dust": "audio/mus_dust.wav",
-        "mus_end": "audio/mus_end.wav",
+        # 这七床来自 CC0 实地录音（OpenGameArt），由 tools/build_audio_external.py
+        # 加工成 OGG。旧的合成 WAV 仍在 game/audio/ 里，作为回退。
+        "mus_hall": "audio/mus_hall_real.ogg",
+        "mus_sea": "audio/mus_sea_real.ogg",
+        "mus_room": "audio/mus_room_real.ogg",
+        "mus_night": "audio/mus_night_real.ogg",
+        "mus_dread": "audio/mus_dread_real.ogg",
+        "mus_dust": "audio/mus_dust_real.ogg",
+        "mus_end": "audio/mus_end_real.ogg",
     }
     # 上面两张表按**地点**查。但同一面大厅墙，第六章坐着对质、第八章那句"东翼不是
     # 档案室"和过夜那一段不是一床（`03_flow.rpy:285`／`06_day2.rpy:87`／`12_days.rpy:10`
@@ -607,8 +609,17 @@ init python:
 
     config.quit_callbacks.append(bb_restore_prefs)
 
+    # 真实录音优先；没有条目的仍用 build_audio.py 的合成音。
+    # 名字对应 tools/build_audio_external.py 的 SFX_JOBS。
+    BB_SFX_FILE = {
+        "page": "audio/sfx_page_real.wav",
+        "turn": "audio/sfx_turn_real.wav",
+        "slide": "audio/sfx_slide_real.wav",
+        "pick": "audio/sfx_pick_real.wav",
+    }
+
     def bb_sfx(name):
-        renpy.sound.play("audio/sfx_" + name + ".wav", channel="sound")
+        renpy.sound.play(BB_SFX_FILE.get(name, "audio/sfx_" + name + ".wav"), channel="sound")
 
     # 翻页声。屏体里的 $ 在重绘时会再执行一次（预测也算一次），所以按卡片去重：
     # 同一张扉页只响一次，换下一章再响。环境音那条踩过同样的坑，见 BB_AMB_NOW。

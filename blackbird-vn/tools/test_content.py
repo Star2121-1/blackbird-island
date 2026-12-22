@@ -806,7 +806,7 @@ check("音乐床表里没有多余的名（%d 个）"
 # 表里点到的每一条，盘上得真有其文件——查表命中、文件缺失，renpy.music.play 只
 # 会在运行时抛，而自动播放那趟根本不检查声道响没响。
 for _name, _tbl in (("BB_AMB_FILE", amb), ("BB_MUS_FILE", mus)):
-    _files = dict(re.findall(r'"([a-z_0-9]+)":\s*"(audio/[a-z_0-9]+\.wav)"',
+    _files = dict(re.findall(r'"([a-z_0-9]+)":\s*"(audio/[a-z_0-9]+\.(?:wav|ogg|mp3))"',
                              amb_src[amb_src.find(_name):]))
     for _k in set(_tbl.values()):
         check("%s 点到的那条在盘上：%s" % (_name, _k),
@@ -829,8 +829,8 @@ dead = sorted(set(mood_tbl) - used_mood)
 check("表里每一档都有卡在用（没人用的：%d 档）" % len(dead), not dead)
 for k in dead:
     info("没有章节卡用这一档：" + k)
-amb_files = dict(re.findall(r'"(amb_[a-z0-9_]+)":\s*"(audio/[a-z0-9_]+\.wav)"', amb_src))
-mus_files = dict(re.findall(r'"(mus_[a-z0-9_]+)":\s*"(audio/[a-z0-9_]+\.wav)"', amb_src))
+amb_files = dict(re.findall(r'"(amb_[a-z0-9_]+)":\s*"(audio/[a-z0-9_]+\.(?:wav|ogg|mp3))"', amb_src))
+mus_files = dict(re.findall(r'"(mus_[a-z0-9_]+)":\s*"(audio/[a-z0-9_]+\.(?:wav|ogg|mp3))"', amb_src))
 for _m, (_a, _u) in sorted(mood_tbl.items()):
     check("情绪档 %s 点到的环境音在盘上：%s" % (_m, _a),
           _a in amb_files and os.path.exists(os.path.join(GAME, amb_files[_a])))

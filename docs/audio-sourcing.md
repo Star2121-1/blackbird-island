@@ -50,8 +50,12 @@
 - 发行包要新增 `game/audio/LICENSES/`（CC0 与 CC-BY 全文）与 `ATTRIBUTION-AUDIO.md`。
 - `README.md` 的“授权”节和 `BB_CREDITS_LINES` 都要改；`audit_dist.py` 要加“音频清单 ↔ 文件 ↔ 许可”的一致性检查。
 
-## 六、下一步
+## 六、进度
 
-1. 做一页可在本机听的试听页（HTML），把候选和现有床并排放。
-2. 按试听结果选定映射，再写进 `BB_MUS_FILE`／`BB_AMB_FILE`。
-3. 最后重出包并审计。
+已接入：
+
+- 七床音乐与四条纸面音效已由 CC0 实地录音替换，成品在 `game/audio/*_real.*`，
+  由 `tools/build_audio_external.py` 重建；`BB_MUS_FILE` 与 `BB_SFX_FILE` 指向它们。
+- 授权记录在 `game/audio/ATTRIBUTION.md`，README 的“声音／授权”两节已同步。
+- 环境音仍是合成循环：Freesound 需要登录，无法自动下载；要换得先解决取用方式。
+- 最终好不好听仍需人耳判断：`.work/audition/index.html` 可以并排试听。

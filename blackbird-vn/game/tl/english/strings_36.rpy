@@ -59,3 +59,6 @@ translate english strings:
 
     old "手稿里的顺序"
     new "The manuscript's order"
+
+    old "声音　环境音与部分音效程序合成；音乐床与纸面音效含 CC0 实地录音（见 ATTRIBUTION）；人声是公开神经音色。"
+    new "Sound: ambience and some effects synthesized; music beds and paper effects include CC0 field recordings (see ATTRIBUTION); voices are public neural voices."
