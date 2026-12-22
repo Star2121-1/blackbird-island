@@ -374,6 +374,8 @@ screen main_menu():
         spacing 12
         if main_menu:
             use bb_tab_item("从第一日读起", Start())
+            if persistent.bb_cleared:
+                use bb_tab_item("重读 · 带批注", [Function(bb_set_reread), Start()])
             # 翻到一半合上的人，下次开屏就该直接接着翻。引擎自己的 Continue()
             # 读"最新的一份档"（含自动档），没档时自动变灰——以前这里挂的是读档页，
             # 只存过自动档的人点进去看到的是十二个空格子。

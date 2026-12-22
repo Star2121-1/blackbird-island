@@ -52,9 +52,16 @@ label start:
     # 默认关；只有开发目录在场（bb_dev）且显式设了 BB_MOTION 才打开。
     if bb_dev and os.environ.get("BB_MOTION"):
         $ preferences.transitions = True
+    # 一次性手测开关：BB_REREAD=1 时带批注跑一遍。
+    if bb_dev and os.environ.get("BB_REREAD"):
+        $ bb_reread = True
     # 一次性手测开关：BB_LANG=english 时整本切英文跑回归。
     if bb_dev and os.environ.get("BB_LANG"):
         $ renpy.change_language(os.environ["BB_LANG"])
+    # 重读模式：由主菜单那一项置一个 persistent 标记，进了 start 就取走。
+    # 不用 default 变量传，因为 Start() 会把 default 重新初始化。
+    $ bb_reread = bool(persistent.bb_reread_mode)
+    $ persistent.bb_reread_mode = False
     $ bb_silence_won = 0
     $ bb_silence_possible = 0
     $ round1 = Debate(SEATS, ROUND1)
@@ -503,6 +510,7 @@ label epilogue:
                    + " 沉默 " + str(bb_silence_won) + "／" + str(bb_silence_possible))
     call screen bb_result(bb_silence_won, bb_silence_possible, tally,
                           head="收卷", sub="合上的一页")
+    $ persistent.bb_cleared = True
     if not bb_auto:
         call screen bb_archive
     call bb_roll_credits

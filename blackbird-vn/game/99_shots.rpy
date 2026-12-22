@@ -78,6 +78,11 @@ label shot_all:
     show screen say("沈南舟", "我是沈南舟，这栋庄园的主人。欢迎你来。")
     pause 2.4
     $ _shot("02_say")
+    $ bb_reread = True
+    $ bb_chapter = "第一章"
+    pause 0.5
+    $ _shot("02c_say_reread")
+    $ bb_reread = False
     # 阅读档位：同一屏换到“大字＋高反差”，留一张图，再切回标准。
     $ renpy.set_style_preference("reading", "large")
     $ renpy.set_style_preference("contrast", "high")
