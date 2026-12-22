@@ -126,6 +126,44 @@ screen bb_notice():
 
 
 # ---------------- 片尾 ----------------
+# ---------------- 归档 ----------------
+# 终章之后、片尾之前的一页：盖章、封卷、熄灯。
+# 这里不处刑任何人：本案没有结案，只是被归档。
+screen bb_archive():
+    zorder 90
+    use bb_page_bg()
+    use bb_head("卷宗", "归档", "本案未结")
+
+    button:
+        xfill True
+        yfill True
+        background "#00000000"
+        action Return()
+    key "K_SPACE" action Return()
+
+    add "images/ui/stamp_silence.png":
+        xysize (220, 220)
+        xalign 0.72
+        yalign 0.34
+        rotate -8
+        at (bb_stamp if preferences.transitions else bb_hold)
+
+    vbox:
+        xalign 0.5
+        yalign 0.55
+        spacing 14
+        text _("这一册，读完了。") style "bb_title" xalign 0.5
+        text _("名字没有补上，复核人一栏仍空着。") style "bb_body_sub" xalign 0.5
+        text _("卷宗归档，不是结案。") style "bb_note" xalign 0.5
+
+    hbox:
+        xalign 0.5
+        yalign 0.9
+        spacing 18
+        textbutton _("归　档") action Return() style "bb_btn" text_style "bb_btn_text" default True
+        text _("点击 ／ 空格") style "bb_micro" yalign 0.5
+
+
 # 一行一行落墨，不位移：每行只从 0 淡到 1，间隔 0.3 秒。
 # 关掉过渡动画时整页直接是终态（bb_card_static），不是另一种节奏。
 transform bb_credit_line(i):

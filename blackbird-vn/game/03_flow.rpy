@@ -503,6 +503,8 @@ label epilogue:
                    + " 沉默 " + str(bb_silence_won) + "／" + str(bb_silence_possible))
     call screen bb_result(bb_silence_won, bb_silence_possible, tally,
                           head="收卷", sub="合上的一页")
+    if not bb_auto:
+        call screen bb_archive
     call bb_roll_credits
     if bb_auto:
         # 存读回归的第二趟：档已经在 start 里读回来了，这里的 have／沉默数是档里的数。

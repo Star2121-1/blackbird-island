@@ -201,6 +201,10 @@ label shot_all:
     pause 2.4
     $ _shot("17_final")
     hide screen bb_result
+    show screen bb_archive()
+    pause 2.4
+    $ _shot("17b_archive")
+    hide screen bb_archive
 
     # 往后的三张：都是这一轮补的交互，不在正文里点得到，只能摆出来看。
     # ① 带"六日总账"那一行的结算页（第一夜不显示它，17 也不显示）。

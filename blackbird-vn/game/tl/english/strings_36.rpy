@@ -23,3 +23,21 @@ translate english strings:
 
     old "第五轮：东翼的门开着。里面有多少间房，你自己数。"
     new "Round Five: the East Wing is open. How many rooms are in it, you count yourself."
+
+    old "归档"
+    new "Archive"
+
+    old "本案未结"
+    new "The case is not closed"
+
+    old "这一册，读完了。"
+    new "This volume is read."
+
+    old "名字没有补上，复核人一栏仍空着。"
+    new "The name was never filled in. The review column is still empty."
+
+    old "卷宗归档，不是结案。"
+    new "The dossier is filed. It is not closed."
+
+    old "归　档"
+    new "File It"
