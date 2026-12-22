@@ -333,7 +333,7 @@ label ch6:
     # 规则全文在帮助屏里，可帮助屏只挂在 Esc 菜单上，第一次对质之前没人会去点。
     # 不弹窗、不打断——一条便签，看得见就走。
     $ renpy.notify("怎么举、怎么用方向键选：菜单里的「怎么读这份卷宗」。")
-    call bb_debate_run(round1)
+    call bb_debate_run(round1, rule="第一轮：桌上的每一句，都算你听过的。手里的东西，抵上去才算数。")
     call bb_result_card(round1)
     # 手稿在第一日夜里还有"下一个环节"：第二组照片。省略它，第十三章那句
     # "边角磨得起了毛——比别处那张，更旧"就没有可比的另一张，
@@ -398,7 +398,7 @@ label ch6:
 
 
 # ---------------- 沉默计数 ----------------
-label bb_debate_run(rt):
+label bb_debate_run(rt, rule=""):
     if bb_auto:
         # 不启界面，把这一轮从头抵到尾：破绽句全部走一遍 rebut()，
         # 让 seat_state／result_lines／grants 这些数据层分支也在冒烟测试里跑到。
@@ -420,6 +420,9 @@ label bb_debate_run(rt):
         $ rt.i = 0
         $ rt.selected = None
         return
+    # 每一轮开桌先读一条规矩。只在真正对质时出现，自动播放不演。
+    if rule:
+        call screen bb_rule_card(rt.label, rule)
     while not rt.done:
         $ rt.hear_current()
         call screen bb_debate(rt)

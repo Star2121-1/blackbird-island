@@ -171,6 +171,6 @@ label ch13:
     N "我把这句话咽了回去。"
     call bb_search("bg_hall_table", "大厅 · 木匣摊开之处", FACE_SPOT)
     N "木匣还摊在八仙桌上。主人把桌面清空，说：第三遍。"
-    call bb_debate_run(round3)
+    call bb_debate_run(round3, rule="第三轮：账要算清。抵过的句子，不会再给你第二次机会。")
     call bb_result_card(round3)
     jump day3_pass

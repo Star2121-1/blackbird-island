@@ -184,6 +184,6 @@ label ch9:
     N "那只空着的杯子，自始至终，没有人去碰。"
     call bb_search("bg_hall_table", "八仙桌 · 今天到这里", TABLE_SPOTS_D2)
     N "杯子收回去了。规则没有收回：举起一条证据，抵在一句话上。"
-    call bb_debate_run(round2)
+    call bb_debate_run(round2, rule="第二轮：我只把问题推回去。你抵中我，也不算赢。")
     call bb_result_card(round2)
     jump day2_pass

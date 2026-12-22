@@ -123,7 +123,7 @@ label ch19:
     ZHAO "没有谁动过它。风动的。"
     call bb_search("bg_east_wing", "东翼 · 换了保险丝之后", WING_SPOTS_D5)
     N "电来了。八个人又坐回那一圈。这是最后一遍——明天，主人就不发问题了。"
-    call bb_debate_run(round5)
+    call bb_debate_run(round5, rule="第五轮：东翼的门开着。里面有多少间房，你自己数。")
     call bb_result_card(round5)
     jump day5_pass
 

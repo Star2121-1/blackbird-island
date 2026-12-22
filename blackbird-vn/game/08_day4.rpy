@@ -112,6 +112,6 @@ label ch16:
     SHEN "先生，有些名字，是不能补上去的。"
     N "他没有说为什么。"
     N "日头落尽之前，桌上摆开第四遍。规则还是那一条：举起一条证据，抵在一句话上。"
-    call bb_debate_run(round4)
+    call bb_debate_run(round4, rule="第四轮：先杀后撞，是一笔账，不是两笔。")
     call bb_result_card(round4)
     jump day4_pass

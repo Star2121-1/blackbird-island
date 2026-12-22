@@ -1,0 +1,25 @@
+# 桌上的规矩：新增字符串的英文。
+# 由 tools/extract_i18n_strings.py 重建时会保留这些 new。
+
+translate english strings:
+
+    old "桌上的规矩"
+    new "Rules of the Table"
+
+    old "翻过这一页"
+    new "Turn the Page"
+
+    old "第一轮：桌上的每一句，都算你听过的。手里的东西，抵上去才算数。"
+    new "Round One: every line at this table counts as heard. What you hold counts only once you press it against one."
+
+    old "第二轮：我只把问题推回去。你抵中我，也不算赢。"
+    new "Round Two: I only push the question back. Pressing it against me is not a win."
+
+    old "第三轮：账要算清。抵过的句子，不会再给你第二次机会。"
+    new "Round Three: the account must be settled. A line already broken does not get a second chance."
+
+    old "第四轮：先杀后撞，是一笔账，不是两笔。"
+    new "Round Four: killed first, struck after — one account, not two."
+
+    old "第五轮：东翼的门开着。里面有多少间房，你自己数。"
+    new "Round Five: the East Wing is open. How many rooms are in it, you count yourself."

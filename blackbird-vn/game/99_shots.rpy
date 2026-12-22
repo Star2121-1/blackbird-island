@@ -125,6 +125,10 @@ label shot_all:
     show screen bb_debate(round1)
     pause 2.4
     $ _shot("05_debate")
+    show screen bb_rule_card("第一轮 · 大厅", "第一轮：桌上的每一句，都算你听过的。手里的东西，抵上去才算数。")
+    pause 2.4
+    $ _shot("05b_rule")
+    hide screen bb_rule_card
     $ round1.rebut()
     pause 2.4
     $ _shot("06_debate_hit")
