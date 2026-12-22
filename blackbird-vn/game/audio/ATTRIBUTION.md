@@ -10,6 +10,10 @@ provenance.
 | Music beds | Eyes of the Ocean | Tsorthan Grove | https://opengameart.org/content/eyes-of-the-ocean |
 | Page / turn SFX | 10 Book Page Flips | StarNinjas | https://opengameart.org/content/10-book-page-flips |
 | Paper SFX | 100 CC0 SFX | rubberduck | https://opengameart.org/content/100-cc0-sfx |
+| Ambience (sea / night) | Eyes of the Ocean | Tsorthan Grove | https://opengameart.org/content/eyes-of-the-ocean |
+| Ambience (rain) | Rain + Long Thunder | WuxiaScrub | https://opengameart.org/content/rain-long-thunder |
+| Ambience (wind) | Storm Arwen 2022 | Tsorthan Grove | https://opengameart.org/content/storm-arwen-2022 |
+| Ambience (room / sealed) | Dark Cavern Ambient | Paul Wortmann | https://opengameart.org/content/dark-cavern-ambient |
 
 Processed by `tools/build_audio_external.py` (loop crossfade, filtering,
 loudness normalisation, OGG encoding). The original downloads are not kept in

@@ -43,6 +43,17 @@ SFX_JOBS = [
     ("sfx_pick_real", "paper_04.wav", -18.0),
 ]
 
+# 环境音：长循环，交叉淡化用 1 秒（噪声类素材太短会听出周期）。
+# (输出名, 源, 处理, 目标 RMS, 起秒, 长秒)
+AMB_JOBS = [
+    ("amb_sea_real", "night.wav", "low:3000", -35.0, 0, None),
+    ("amb_night_real", "night.wav", "low:1200", -36.0, 0, None),
+    ("amb_rain_real", "rain.wav", "low:3400", -34.0, 0, 40),
+    ("amb_wind_real", "wind.wav", "low:2200", -35.0, 30, 90),
+    ("amb_room_real", "cavern.wav", "low:600", -37.0, 0, 60),
+    ("amb_dust_real", "cavern.wav", "low:900", -36.0, 0, 60),
+]
+
 
 def load(p):
     with wave.open(p, "rb") as w:
@@ -125,6 +136,30 @@ def main():
             w.setnchannels(y.shape[1]); w.setsampwidth(2); w.setframerate(sr)
             w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
         print("OK   %-18s %5.2fs" % (name, y.shape[0] / sr))
+        made += 1
+
+    for name, src, how, target, begin, length in AMB_JOBS:
+        p = os.path.join(SRC, "amb_conv", src)
+        if not os.path.exists(p):
+            print("SKIP %s：amb_conv/%s 不在 .work/audio_dl" % (name, src))
+            continue
+        y, sr = load(p)
+        if length:
+            y = y[int(begin * sr):int((begin + length) * sr)]
+        y = loop(y, sr, ms=1000)
+        if how.startswith("low:"):
+            y = lp(y, sr, int(how.split(":")[1]))
+        y = norm(y, target)
+        tmp = os.path.join(OUT, name + ".tmp.wav")
+        with wave.open(tmp, "wb") as w:
+            w.setnchannels(y.shape[1]); w.setsampwidth(2); w.setframerate(sr)
+            w.writeframes((np.clip(y, -1, 1) * 32767).astype(np.int16).tobytes())
+        dst = os.path.join(OUT, name + ".ogg")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", tmp,
+                        "-c:a", "libvorbis", "-q:a", "4", dst], check=True)
+        os.remove(tmp)
+        print("OK   %-18s %6.1fs  %5.1fMB" % (name, y.shape[0] / sr,
+                                              os.path.getsize(dst) / 1e6))
         made += 1
     print("made %d" % made)
 

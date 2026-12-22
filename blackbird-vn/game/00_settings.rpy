@@ -464,12 +464,14 @@ init python:
         "bg_hangzhou": "amb_room", "bg_hangzhou_night": "amb_room",
     }
     BB_AMB_FILE = {
-        "amb_sea": "audio/amb_sea.wav",
-        "amb_wind": "audio/amb_wind.wav",
-        "amb_rain": "audio/amb_rain.wav",
-        "amb_room": "audio/amb_room.wav",
-        "amb_night": "audio/amb_night.wav",
-        "amb_dust": "audio/amb_dust.wav",
+        # 同音乐床：CC0 实地录音，由 tools/build_audio_external.py 加工成 OGG。
+        # 旧的合成 WAV 仍在 game/audio/ 里，作为回退。
+        "amb_sea": "audio/amb_sea_real.ogg",
+        "amb_wind": "audio/amb_wind_real.ogg",
+        "amb_rain": "audio/amb_rain_real.ogg",
+        "amb_room": "audio/amb_room_real.ogg",
+        "amb_night": "audio/amb_night_real.ogg",
+        "amb_dust": "audio/amb_dust_real.ogg",
     }
     # 音乐床也按地点分，和环境音同一套查表法：换的是这间屋子的空气，不是曲子。
     # 七床都是自然小调、走音旧琴、稀疏拨弦，只差调高、速度、密度和混响长度。

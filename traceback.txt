@@ -1,0 +1,29 @@
+﻿I'm sorry, but an uncaught exception occurred.
+
+While running game code:
+  File "blackbird-vn/game/08_day4.rpyc", line 29, in script call
+  File "blackbird-vn/game/03_flow.rpyc", line 286, in script
+  File "game/03_flow.rpy", line 286, in <module>
+TypeError: 'NoneType' object is not subscriptable
+
+-- Full Traceback ------------------------------------------------------------
+
+Traceback (most recent call last):
+  File "blackbird-vn/game/08_day4.rpyc", line 29, in script call
+  File "blackbird-vn/game/03_flow.rpyc", line 286, in script
+  File "renpy/ast.py", line 2089, in execute
+    if renpy.python.py_eval(condition):
+       ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^ 
+  File "renpy/python.py", line 1308, in py_eval
+    return py_eval_bytecode(code, globals, locals)
+           ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "renpy/python.py", line 1301, in py_eval_bytecode
+    return eval(bytecode, globals, locals)
+           ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "game/03_flow.rpy", line 286, in <module>
+TypeError: 'NoneType' object is not subscriptable
+
+Windows-11-10.0.26320-SP0 AMD64
+Ren'Py 8.5.3.26051504
+黑鸟岛：筛子 1.0
+Wed Dec 23 03:42:58 2026

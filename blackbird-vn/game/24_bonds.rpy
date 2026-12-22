@@ -10,6 +10,7 @@
 # ============================================================
 
 default bb_talked = set()
+default bb_bonded = set()
 
 init python:
 
@@ -21,22 +22,25 @@ init python:
         """人名在拼接里要当场翻。"""
         return renpy.translate_string(name)
 
-    # 第几夜 → 和谁说。
+    # 第几夜 → 可以找的三个人。
     BB_BONDS = {
-        1: "苏蔓",
-        2: "林晚",
-        3: "赵寒",
-        4: "方廷",
-        5: "周亦安",
+        1: ("苏蔓", "林晚", "赵寒"),
+        2: ("林晚", "赵寒", "方廷"),
+        3: ("赵寒", "方廷", "周亦安"),
+        4: ("方廷", "周亦安", "苏蔓"),
+        5: ("周亦安", "苏蔓", "林晚"),
     }
 
+    # 人物 → 他／她那一场。五场共用，换着人看。
+    BB_BOND_LABEL = {"苏蔓": 1, "林晚": 2, "赵寒": 3, "方廷": 4, "周亦安": 5}
 
-screen bb_bond_offer(name):
+
+screen bb_bond_offer(night, names):
     use bb_page_bg()
     use bb_head("卷宗", "过夜之前", "二〇二五年 · 杭州")
     # 自动播放：不等人点，直接说“说几句”，把五段夜谈也跑一遍。
     if store.bb_auto:
-        timer 0.05 action Return(True)
+        timer 0.05 action Return(names[0])
 
     frame:
         xsize 1200
@@ -49,23 +53,26 @@ screen bb_bond_offer(name):
         has vbox
         spacing 18
         text bb_bt("闭馆之前，还有一点时间。", "There is a little time before the reading room closes.") style "bb_body"
-        text bb_bt("要和" + name + "说几句吗？", "A few words with " + bb_name_now(name) + "?") style "bb_body"
+        text bb_bt("要和谁说几句？", "A few words with whom?") style "bb_body"
         text bb_bt("跳过也不影响什么：这一段不进账。", "Skipping costs nothing: this does not go into the account.") style "bb_note"
-        hbox:
+        vbox:
             xalign 1.0
-            spacing 18
-            textbutton bb_bt("说几句", "A few words") action Return(True) style "bb_btn" text_style "bb_btn_text" default True
-            textbutton bb_bt("跳过", "Skip") action Return(False) style "bb_btn" text_style "bb_btn_text"
+            spacing 10
+            for nm in names:
+                textbutton bb_name_now(nm) action Return(nm) style "bb_btn" text_style "bb_btn_text" xsize 420 default (nm == names[0])
+            textbutton bb_bt("跳过", "Skip") action Return(False) style "bb_btn" text_style "bb_btn_text" xsize 420
 
 
 label bb_night_talk(n):
-    $ _who = BB_BONDS[n]
-    call screen bb_bond_offer(_who)
+    $ _names = BB_BONDS[n]
+    call screen bb_bond_offer(n, _names)
     if not _return:
         return
-    call expression "bond_%d" % n
+    $ _who = _return
+    call expression "bond_%d" % BB_BOND_LABEL[_who]
     $ bb_met.add(_who)
     $ bb_talked.add(n)
+    $ bb_bonded.add(_who)
     return
 
 
