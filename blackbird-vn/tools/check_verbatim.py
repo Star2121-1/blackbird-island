@@ -5,7 +5,10 @@ Usage:
     python blackbird-vn/tools/check_verbatim.py
 
 The rule is "no rewriting, only deleting". Eyes can't hold this, so it is a script:
-collapse 黑鸟岛-终稿.md into one whitespace-free string and check every line.
+collapse the manuscript into one whitespace-free string and check every line.
+Two manuscripts count as sources: 黑鸟岛-终稿.md (what the VN was cut from) and
+the latest canon 黑鸟岛-定本-v1.1.md (what later patches follow). Each is checked
+separately, so a line must be verbatim in one of them, never stitched across both.
 Deleting is allowed clause by clause, never from the middle of a clause — that half of
 the rule is `clause_cut` below. House rules checked too: no full-width exclamation
 marks, no arabic digits in speech, every chapter has a dated card.
@@ -35,7 +38,10 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NOVEL = os.path.join(os.path.dirname(ROOT), u'黑鸟岛-终稿.md')
+# 两份稿子都算出处：VN 的旧台词取自终稿，定本 v1.1 之后的修补取自定本。
+# 一行只要能在其中一份里逐字找到即可；两份分开比对，不拼成一份。
+NOVELS = [os.path.join(os.path.dirname(ROOT), u'黑鸟岛-终稿.md'),
+          os.path.join(os.path.dirname(ROOT), u'黑鸟岛-定本-v1.1.md')]
 GAME = os.path.join(ROOT, 'game')
 
 # 说话人两种写法都要吃到：名单上的角色用变量（ME/SU/…），名单外的用引号当代号
@@ -66,7 +72,11 @@ def norm(s):
 
 
 def src_text():
-    return norm(io.open(NOVEL, encoding='utf-8').read())
+    return [norm(io.open(p, encoding='utf-8').read()) for p in NOVELS]
+
+
+def src_keep():
+    return [keep_punct(io.open(p, encoding='utf-8').read()) for p in NOVELS]
 
 
 def anchors(src, t):
@@ -281,8 +291,15 @@ def each_pair():
 
 
 def main():
-    src = src_text()
-    src_k = keep_punct(io.open(NOVEL, encoding='utf-8').read())
+    srcs = src_text()
+    src_ks = src_keep()
+
+    def ok_any(t):
+        return any(verdict(t, s) == 'OK' for s in srcs)
+
+    def cut_any(text):
+        return any(clause_cut(text, k) for k in src_ks)
+
     ok = 0
     free = 0
     miss = []
@@ -295,10 +312,10 @@ def main():
 
     for fn, ln, who, text in each_statement():
         total += 1
-        if verdict(norm(text), src) == 'OK':
+        if ok_any(norm(text)):
             ok += 1
             stricted += 1
-            if not clause_cut(text, src_k):
+            if not cut_any(text):
                 cut.append('%s:%d %s %s' % (fn, ln, who, text[:48]))
         else:
             miss.append('%s:%d %s %s' % (fn, ln, who, text[:48]))
@@ -323,12 +340,12 @@ def main():
             if not piece:
                 continue
             total += 1
-            v = verdict(piece, src)
+            v = 'OK' if ok_any(piece) else 'MISS'
             if v == 'OK':
                 ok += 1
                 if not is_free:
                     stricted += 1
-                    if not clause_cut(spoken, src_k):
+                    if not cut_any(spoken):
                         cut.append('%s:%d %s %s' % (fn, ln, who, spoken[:48]))
             elif is_free:
                 free += 1
@@ -343,7 +360,7 @@ def main():
         if len(f) < 3:
             continue
         qtot += 1
-        if verdict(norm(frag), src) == 'OK' or f in own_bare:
+        if ok_any(norm(frag)) or f in own_bare:
             continue
         invented.append(u'%s:%d “%s”' % (fn, ln, frag[:48]))
 
@@ -351,7 +368,7 @@ def main():
     pmiss = []
     for fn, ln, a, b, line in each_pair():
         ptot += 1
-        if norm(line) not in src:
+        if not any(norm(line) in s for s in srcs):
             pmiss.append(u'%s:%d %s×%s “%s”' % (fn, ln, a, b, line[:48]))
 
     cards = 0

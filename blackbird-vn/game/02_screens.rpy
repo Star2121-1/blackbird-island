@@ -74,7 +74,7 @@ init python:
         return TN(name) + sep + no
 
     def bb_pass_label(n):
-        """“第 N 遍在听”。英文的语序不能靠拼接碎片。"""
+        """第 N 遍在听的标签。英文的语序不能靠拼接碎片。"""
         if _preferences.language == "english":
             return "Listening · pass %d" % (n + 1)
         return "第 " + str(n + 1) + " 遍在听"
