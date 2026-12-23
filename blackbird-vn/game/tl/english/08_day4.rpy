@@ -24,23 +24,11 @@ translate english ch14_5af4d840:
     # LIN "位置C的异物，只记了三条。一，发现。二，位置。三，封装人。"
     LIN "The foreign object at Position C has only three entries. One, discovery. Two, location. Three, sealing signatory."
 
-# game/08_day4.rpy:17
-translate english ch14_b0b5a53b:
-
-    # LIN "没有第四条。"
-    LIN "There is no fourth."
-
 # game/08_day4.rpy:18
 translate english ch14_bb96b87c:
 
     # N "大厅里，没有人出声。"
     N "No one in the great hall made a sound."
-
-# game/08_day4.rpy:19
-translate english ch14_5ce72a37:
-
-    # LIN "三条。别的，没有记。"
-    LIN "Three. Nothing else was recorded."
 
 # game/08_day4.rpy:20
 translate english ch14_45f7fff8:
@@ -390,12 +378,6 @@ translate english ch16_f2bae54e:
     # N "赵寒走过去，站在那张纸前。"
     N "Zhao Han walked over and stood in front of the sheet."
 
-# game/08_day4.rpy:101
-translate english ch16_6402b15c:
-
-    # ZHAO "我父亲留着的，就是这一栏。他补不了。"
-    ZHAO "What my father kept was this field. He couldn't fill it in."
-
 # game/08_day4.rpy:102
 translate english ch16_4460a39d:
 
@@ -449,3 +431,20 @@ translate english ch16_e7f79423:
 
     # N "日头落尽之前，桌上摆开第四遍。规则还是那一条：举起一条证据，抵在一句话上。"
     N "Before the sun was gone, the fourth round was laid out on the table. The rule was still the same: hold up one piece of evidence against one statement."
+# game/08_day4.rpy:17
+translate english ch14_bb42937c:
+
+    # LIN "第四条，复核人。那一栏，是空的。"
+    LIN "The fourth entry, review signatory. That field is empty."
+
+# game/08_day4.rpy:19
+translate english ch14_8fdf329e:
+
+    # LIN "三条，有字。别的，没有记。"
+    LIN "Three entries, all written. Nothing else was recorded."
+
+# game/08_day4.rpy:101
+translate english ch16_9e247aed:
+
+    # ZHAO "我父亲留着的，就是这一栏。他自己，补不了。"
+    ZHAO "What my father kept was this field. He couldn't fill it in himself."

@@ -168,8 +168,28 @@ translate english strings:
     new "I notice something nobody else notices. Shen Nanzhou is a Shen. On the back of the photo is written “Chen Mo”."
 
     # 07_day3.rpy:159
-    old "如果那真是他的儿子，为什么那个孩子不姓沈？这件事，我把它问出来了。没有人，把它问下去。"
-    new "If that's really his son, why doesn't the boy carry the name Shen? I asked that out loud. Nobody followed it up."
+    old "沈先生，那是你儿子。他为什么不姓沈？"
+    new "Mr. Shen, that's your son. Why doesn't he carry the name Shen?"
+
+    # 07_day3.rpy:160
+    old "沈南舟没有看照片。他看着那只空杯，看了很久。"
+    new "Shen Nanzhou doesn't look at the photo. He looks at the empty cup, for a long time."
+
+    # 07_day3.rpy:161
+    old "姓，是给外面的人看的。"
+    new "The surname is for outsiders to see."
+
+    # 07_day3.rpy:162
+    old "里面的人姓什么？"
+    new "What surname do the people inside carry?"
+
+    # 07_day3.rpy:163
+    old "沈南舟没有回答。他把照片推到桌心。"
+    new "Shen Nanzhou doesn't answer. He pushes the photo to the center of the table."
+
+    # 07_day3.rpy:164
+    old "没有人再问那个姓。我也没再问。"
+    new "Nobody asks about that surname again. I don't either."
 
     # 07_day3.rpy:160
     old "苏蔓看着那张脸。"

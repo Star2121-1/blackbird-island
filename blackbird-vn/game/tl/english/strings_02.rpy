@@ -52,8 +52,8 @@ translate english strings:
     new "Sealing record"
 
     # 01_data.rpy:66
-    old "位置C的异物，只记了三条：发现、位置、封装人。没有第四条。"
-    new "The foreign object at Position C: only three entries. Discovery, position, sealing signatory. No fourth."
+    old "位置C的异物，只记了三条：发现、位置、封装人。第四条，复核人。那一栏，是空的。"
+    new "The foreign object at Position C: only three entries. Discovery, position, sealing signatory. The fourth, review signatory. That field is empty."
 
     # 01_data.rpy:66
     old "第十四章"

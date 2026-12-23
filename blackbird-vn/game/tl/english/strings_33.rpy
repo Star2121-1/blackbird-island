@@ -32,8 +32,8 @@ translate english strings:
     new "Lin Wan closed the sheet and put it back in her coat pocket. Very slowly, like putting away an autopsy report. There was no flaw in that line."
 
     # 14_rounds_cd.rpy:18
-    old "封装记录摊在几面上：发现，位置，封装人。三条，没有第四条。\\n\\n他摊开这张纸，就是为了指那一格空白——“本来该有第四条，复核人”，缺口是他自己报出来的。\\n\\n纸上没有的，是他那“一半”的内容。那一半不在这张纸上，也就没有第二个人看得见。\\n\\n这不是谁停下来。是卷宗里多翻开的一页。"
-    new "The sealing record lies open on the table: discovery, position, sealing signatory. Three entries, no fourth.\\n\\nHe spread the sheet out only to point at that blank cell — “there should have been a fourth, the review signatory” — the gap was one he had reported himself.\\n\\nWhat the sheet lacks is the content of his “half”. That half is not on this sheet, so no second person can see it.\\n\\nNo one has stopped here. It is one more page opened in the dossier."
+    old "封装记录摊在几面上：发现，位置，封装人。三条，有字。第四条，空着。\\n\\n他摊开这张纸，就是为了指那一格空白——“本来该有第四条，复核人”，缺口是他自己报出来的。\\n\\n纸上没有的，是他那“一半”的内容。那一半不在这张纸上，也就没有第二个人看得见。\\n\\n这不是谁停下来。是卷宗里多翻开的一页。"
+    new "The sealing record lies open on the table: discovery, position, sealing signatory. Three entries, all written. The fourth is blank.\\n\\nHe spread the sheet out only to point at that blank cell — “there should have been a fourth, the review signatory” — the gap was one he had reported himself.\\n\\nWhat the sheet lacks is the content of his “half”. That half is not on this sheet, so no second person can see it.\\n\\nNo one has stopped here. It is one more page opened in the dossier."
 
     # 14_rounds_cd.rpy:20
     old "他从内袋取出那张对折的纸时，折痕裂了一声。这一句和那张纸对得上。"

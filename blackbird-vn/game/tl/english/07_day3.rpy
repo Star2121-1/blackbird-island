@@ -720,12 +720,6 @@ translate english ch13_2cdeb339:
     # N "我注意到一个没有人注意到的东西。沈南舟姓沈。照片背面写的，是“陈默”。"
     N "I notice something nobody else notices. Shen Nanzhou is a Shen. On the back of the photo is written “Chen Mo”."
 
-# game/07_day3.rpy:159
-translate english ch13_ce1263de:
-
-    # N "如果那真是他的儿子，为什么那个孩子不姓沈？这件事，我把它问出来了。没有人，把它问下去。"
-    N "If that's really his son, why doesn't the boy carry the name Shen? I asked that out loud. Nobody followed it up."
-
 # game/07_day3.rpy:160
 translate english ch13_cd11c7d8:
 
@@ -804,3 +798,38 @@ translate english ch13_aa57b295:
     # N "木匣还摊在八仙桌上。主人把桌面清空，说：第三遍。"
     N "The wooden box is still open on the table. The master clears the table and says: the third time."
 
+# game/07_day3.rpy:159
+translate english ch13_14f5c4a3:
+
+    # ME "沈先生，那是你儿子。他为什么不姓沈？"
+    ME "Mr. Shen, that's your son. Why doesn't he carry the name Shen?"
+
+# game/07_day3.rpy:160
+translate english ch13_d8de83e0:
+
+    # N "沈南舟没有看照片。他看着那只空杯，看了很久。"
+    N "Shen Nanzhou doesn't look at the photo. He looks at the empty cup, for a long time."
+
+# game/07_day3.rpy:161
+translate english ch13_23250a51:
+
+    # SHEN "姓，是给外面的人看的。"
+    SHEN "The surname is for outsiders to see."
+
+# game/07_day3.rpy:162
+translate english ch13_7d1c5a6e:
+
+    # SU "里面的人姓什么？"
+    SU "What surname do the people inside carry?"
+
+# game/07_day3.rpy:163
+translate english ch13_604dfce6:
+
+    # N "沈南舟没有回答。他把照片推到桌心。"
+    N "Shen Nanzhou doesn't answer. He pushes the photo to the center of the table."
+
+# game/07_day3.rpy:164
+translate english ch13_f13a5d9b:
+
+    # N "没有人再问那个姓。我也没再问。"
+    N "Nobody asks about that surname again. I don't either."

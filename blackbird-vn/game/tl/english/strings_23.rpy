@@ -56,16 +56,16 @@ translate english strings:
     new "The foreign object at Position C has only three entries. One, discovery. Two, location. Three, sealing signatory."
 
     # 08_day4.rpy:17
-    old "没有第四条。"
-    new "There is no fourth."
+    old "第四条，复核人。那一栏，是空的。"
+    new "The fourth entry, review signatory. That field is empty."
 
     # 08_day4.rpy:18
     old "大厅里，没有人出声。"
     new "No one in the great hall made a sound."
 
     # 08_day4.rpy:19
-    old "三条。别的，没有记。"
-    new "Three. Nothing else was recorded."
+    old "三条，有字。别的，没有记。"
+    new "Three entries, all written. Nothing else was recorded."
 
     # 08_day4.rpy:20
     old "她合上那张纸。她把它收回大衣口袋。动作很慢，像在收一份尸检报告。"

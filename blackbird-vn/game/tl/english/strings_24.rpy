@@ -112,8 +112,8 @@ translate english strings:
     new "Zhao Han walked over and stood in front of the sheet."
 
     # 08_day4.rpy:101
-    old "我父亲留着的，就是这一栏。他补不了。"
-    new "What my father kept was this field. He couldn't fill it in."
+    old "我父亲留着的，就是这一栏。他自己，补不了。"
+    new "What my father kept was this field. He couldn't fill it in himself."
 
     # 08_day4.rpy:102
     old "我没有接话。"
